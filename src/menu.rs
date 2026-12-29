@@ -664,7 +664,7 @@ fn general_items(app: &App) -> Vec<Item> {
         item("\u{E90D}", tr("Pencere düzenleri"), |app| app.menu.show_page(Some(general_items), scene_items(app))).page(),
         item("\u{E9D9}", tr("Görev Yöneticisi"), |_| launch("taskmgr.exe")),
         separator(),
-        item("\u{E7E8}", tr("Solis'i kapat"), |_| {
+        item("\u{E7E8}", tr("mWT'yi kapat"), |_| {
             let _ = slint::quit_event_loop();
         }),
     ]

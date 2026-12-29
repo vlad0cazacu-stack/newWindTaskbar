@@ -1,42 +1,16 @@
-<div align="center">
+# mWT: modern windows taskbar
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="marka/solis-logo-koyu.svg">
-  <img src="marka/solis-logo-acik.svg" alt="Solis" width="340">
-</picture>
+The Windows 11 taskbar, rebuilt around you: taskbar, Start and search, Alt+Tab, quick settings and clipboard history in one app. Close it and the Windows taskbar comes right back.
 
-<h3>The Windows 11 taskbar, rebuilt around you.</h3>
+> **mWT is a modified version of [Solis](https://github.com/canraenn9/solis) 1.3.0 by canraenn9**, under the same GNU GPL v3.0 license. It is not affiliated with or endorsed by the original project.
+>
+> Changes (December 2026):
+> - The in-app updater is removed. mWT never looks for, downloads or installs new versions.
+> - The app is renamed from Solis to mWT, including its settings folder, startup entries and stored credentials, so it does not share data with Solis.
+>
+> The icon and the pictures below are still those of Solis. `docs/` and `marka/` are the original project's material and describe the original app.
 
-<p><b>Taskbar, Start and search, Alt+Tab, quick settings and clipboard history in one app.</b></p>
-
-<p>Pick your widgets, drag them where you want, choose a theme. Close it and the Windows taskbar comes right back.</p>
-
-<p>
-<a href="https://github.com/canraenn9/solis/releases/latest"><img src="https://img.shields.io/github/v/release/canraenn9/solis?style=flat-square&color=F95F41&label=solis" alt="Release"></a>
-<img src="https://img.shields.io/badge/Windows-11-4A201E?style=flat-square" alt="Windows 11">
-<img src="https://img.shields.io/badge/Rust-2024-4A201E?style=flat-square" alt="Rust">
-<a href="LICENSE"><img src="https://img.shields.io/badge/GPL-3.0-F95F41?style=flat-square" alt="GPL-3.0"></a>
-</p>
-
-<h3><a href="https://github.com/canraenn9/solis/releases/latest">⬇ Download for Windows</a></h3>
-
-<p>🔄 New versions arrive through the bar: right-click, check, update. No website needed.</p>
-
-<sub><b>English</b> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.pt.md">Português</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.ar.md">العربية</a> · <a href="docs/readme/README.fa.md">فارسی</a> · <a href="docs/readme/README.zh.md">中文</a> · <a href="docs/readme/README.ko.md">한국어</a></sub>
-
-<br><br>
-
-<img src="docs/img/ust-en.webp" alt="Solis bar, its dynamic island panel and quick panel" width="100%">
-
-<br><br>
-
-<h3><a href="https://github.com/canraenn9/solis/raw/main/docs/video/solis-tour-en.mp4">▶ Watch the 95-second tour</a> <sub>(MP4, 9 MB)</sub></h3>
-
-<a href="https://github.com/canraenn9/solis/raw/main/docs/video/solis-tour-en.mp4"><img src="docs/img/video-en.webp" alt="Watch the 95-second tour" width="100%"></a>
-
-</div>
-
-## Why Solis
+## Why mWT
 
 ### 🪟 Alt+Tab, live
 
@@ -44,22 +18,10 @@ The window you pick glides to the middle and grows, its neighbors step back. The
 
 <img src="docs/img/alttab-en.webp" alt="Alt+Tab, live" width="100%">
 
-- Start typing to search your windows. If none matches, Solis suggests an installed app.
+- Start typing to search your windows. If none matches, mWT suggests an installed app.
 - Press a number to jump straight to that window.
 - Close windows without leaving the screen.
 - A quick tap still takes you to the previous window at once.
-
-### 🔄 Updates, right from the bar
-
-You never have to visit a website for a new version. Solis checks, downloads and installs it where you are:
-
-1. Right-click the bar and choose **Look & behavior**.
-2. Open **Behavior** and press **Check** at the bottom.
-3. If there is a new version, press **Update**. Solis downloads it, installs it and restarts by itself.
-
-<img src="docs/img/guncelle-en.webp" alt="Updates, right from the bar" width="100%">
-
-Your settings stay as they are. Solis looks for a new version only when you press the button and sends no information about you. The downloaded file is compared with the checksum on GitHub and is not installed if they differ.
 
 ### 🏝️ Dynamic island
 
@@ -120,7 +82,7 @@ Sound, network, Bluetooth, brightness, power mode and app volumes.
 
 The energy saver is one click away, and a second page holds the shortcut keys you pick. Turn the wheel over the panel button to change the volume.
 
-**🍃 Calm mode.** One switch keeps every decoration still. Solis does the same on its own while energy saver is on.
+**🍃 Calm mode.** One switch keeps every decoration still. mWT does the same on its own while energy saver is on.
 
 <img src="docs/img/hizli-en.webp" alt="Quick panel" width="100%">
 
@@ -128,7 +90,7 @@ The energy saver is one click away, and a second page holds the shortcut keys yo
 
 See how much of your Claude Code, Codex and Antigravity limits is used and when they reset, right on the bar.
 
-The numbers come from the programs already on your PC. Solis asks for no key and never reads your sign-in.
+The numbers come from the programs already on your PC. mWT asks for no key and never reads your sign-in.
 
 <img src="docs/img/limit-en.webp" alt="AI limits" width="100%">
 
@@ -136,7 +98,7 @@ The numbers come from the programs already on your PC. Solis asks for no key and
 
 32 themes, seven of them in two colors, and ready-made bar styles: Droplet, Mist, Quartz, Fog, Lake, Air and Classic. Every widget can have its own color. Bottom, top, left or right, on every screen.
 
-Together with Solis's own look that makes eight, and you change between them with one click.
+Together with mWT's own look that makes eight, and you change between them with one click.
 
 <img src="docs/img/stiller-en.webp" alt="Your look" width="100%">
 
@@ -169,35 +131,35 @@ A string of small lights glows along the bar, one after another. It is off by de
 
 ## Install
 
-1. Download **solis.exe** from the [latest release](https://github.com/canraenn9/solis/releases/latest). There is no installer and no account.
-2. Open the file. It is not code-signed yet, so Windows may show a blue SmartScreen warning: choose **More info > Run anyway**. If you would rather not trust a download, build it yourself (below).
-3. On the welcome screen choose what Solis should take over, then press **Start**. Not sure yet? **Try it first** opens Solis next to the Windows taskbar and takes over no keys.
+1. Build **mwt.exe** yourself (see below).
+2. Open the file. It is not code-signed, so Windows may show a blue SmartScreen warning: choose **More info > Run anyway**.
+3. On the welcome screen choose what mWT should take over, then press **Start**. Not sure yet? **Try it first** opens mWT next to the Windows taskbar and takes over no keys.
 4. Right-click the bar and choose **Edit the bar** to make it yours.
 
 Made for Windows 11 (64-bit).
 
 ### What it changes on your PC
 
-- `%USERPROFILE%\.solis`: your settings, to-dos, notes, window layouts and pinned clipboard items (encrypted). If Solis starts with the computer, a copy of the program also goes into its `bin` folder, so you can delete the downloaded file.
-- Windows Credential Manager, only if you use mail: your mail app password, under a name starting with `Solis/`. Signing out on the mail card deletes it.
-- `%TEMP%\Solis`: temporary copies of the screenshots you take with Solis.
-- If **Start with the computer** is on: one scheduled task and one startup entry in the registry, both named Solis.
-- While Solis runs, the Windows taskbar is hidden. It comes back when Solis closes, even after a crash.
+- `%USERPROFILE%\.mwt`: your settings, to-dos, notes, window layouts and pinned clipboard items (encrypted). If mWT starts with the computer, a copy of the program also goes into its `bin` folder, so you can delete the downloaded file.
+- Windows Credential Manager, only if you use mail: your mail app password, under a name starting with `mWT/`. Signing out on the mail card deletes it.
+- `%TEMP%\mWT`: temporary copies of the screenshots you take with mWT.
+- If **Start with the computer** is on: one scheduled task and one startup entry in the registry, both named mWT.
+- While mWT runs, the Windows taskbar is hidden. It comes back when mWT closes, even after a crash.
 
-It needs no administrator rights and installs no driver or service. Windows settings such as sound, Wi-Fi or dark mode change only when you change them in Solis.
+It needs no administrator rights and installs no driver or service. Windows settings such as sound, Wi-Fi or dark mode change only when you change them in mWT.
 
 ## Uninstall
 
 1. If you use mail, sign out on the mail card. Then right-click the bar, choose **Edit the bar**, open **Behavior** and turn off **Start with the computer**. This removes the task and the startup entry.
-2. Right-click the bar and choose **Quit Solis**. The Windows taskbar comes back.
-3. Delete the `%USERPROFILE%\.solis` folder (paste the path into File Explorer). Your Solis settings go with it.
-4. Delete the downloaded **solis.exe** and, if it exists, the `%TEMP%\Solis` folder.
+2. Right-click the bar and choose **Quit mWT**. The Windows taskbar comes back.
+3. Delete the `%USERPROFILE%\.mwt` folder (paste the path into File Explorer). Your mWT settings go with it.
+4. Delete the downloaded **mwt.exe** and, if it exists, the `%TEMP%\mWT` folder.
 
 Do step 1 before deleting the folder, otherwise the startup entries stay behind.
 
 ## Privacy
 
-Solis has no server, no account and no telemetry. It collects nothing. Widgets talk directly to their own source, and only while you use them:
+mWT has no server, no account and no telemetry. It collects nothing. Widgets talk directly to their own source, and only while you use them:
 
 | Widget | Goes to | What is sent |
 | --- | --- | --- |
@@ -208,8 +170,7 @@ Solis has no server, no account and no telemetry. It collects nothing. Widgets t
 | Latency | 1.1.1.1 | a ping |
 | Mail | your own mail provider | your address and app password, over an encrypted connection |
 | GIFs in Win+V | api.klipy.com, only when you open the GIF tab | the words you search and your language |
-| AI limits | the Claude Code, Codex or Antigravity program on your PC, which asks its own service | nothing by Solis; it never reads your sign-in |
-| Updates | github.com | only when you press Check |
+| AI limits | the Claude Code, Codex or Antigravity program on your PC, which asks its own service | nothing by mWT; it never reads your sign-in |
 
 ## Build it yourself
 
@@ -219,20 +180,16 @@ You need [Rust](https://rustup.rs) and [w64devkit](https://github.com/skeeto/w64
 # once, after installing w64devkit
 Get-ChildItem "$(Split-Path (Split-Path (Get-Command gcc).Source))\lib\gcc\*\*\libgcc.a" | Copy-Item -Destination { "$($_.DirectoryName)\libgcc_eh.a" }
 
-git clone https://github.com/canraenn9/solis.git
-cd solis
+git clone https://github.com/vlad0cazacu-stack/newWindTaskbar.git
+cd newWindTaskbar
 cargo test
-cargo build --release
+cargo build --release --locked
 ```
 
-The result is `target\release\solis.exe`. Settings live in `%USERPROFILE%\.solis` as plain text files.
-
-## Contributing
-
-Bug reports, ideas and translation fixes are welcome in [Issues](https://github.com/canraenn9/solis/issues). Each language is one file: `lang/<code>/LC_MESSAGES/solis.po`.
+The result is `target\release\mwt.exe`. Settings live in `%USERPROFILE%\.mwt` as plain text files.
 
 ## License
 
-Solis is free software under the [GNU GPL v3.0](LICENSE). You may use, study, change and share it; versions you distribute must stay open under the same license. Notices for the libraries it uses are in [THIRD-PARTY.txt](THIRD-PARTY.txt).
+mWT is a modified version of [Solis](https://github.com/canraenn9/solis) by canraenn9, changed in December 2026. Like the original, it is free software under the [GNU GPL v3.0](LICENSE). You may use, study, change and share it; versions you distribute must stay open under the same license. Notices for the libraries it uses are in [THIRD-PARTY.txt](THIRD-PARTY.txt).
 
 The interface is made with [Slint](https://slint.dev).

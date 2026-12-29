@@ -1,4 +1,4 @@
-//! Yapılacaklar listesi: `%USERPROFILE%\.solis\todos.toml`.
+//! Yapılacaklar listesi: `%USERPROFILE%\.mwt\todos.toml`.
 
 use std::path::{Path, PathBuf};
 use std::io;
@@ -173,7 +173,7 @@ mod tests {
     use std::fs;
 
     fn temp(name: &str) -> PathBuf {
-        let path = std::env::temp_dir().join(format!("solis-todos-{name}-{}.toml", std::process::id()));
+        let path = std::env::temp_dir().join(format!("mwt-todos-{name}-{}.toml", std::process::id()));
         let _ = fs::remove_file(&path);
         path
     }

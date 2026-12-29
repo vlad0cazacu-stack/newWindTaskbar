@@ -1,5 +1,5 @@
 //! Küçük kayıt dosyaları: profiller, pencere düzenleri, raf, hazır metinler.
-//! Hepsi `%USERPROFILE%\.solis` içinde durur ve elle değiştirilebilir.
+//! Hepsi `%USERPROFILE%\.mwt` içinde durur ve elle değiştirilebilir.
 
 use std::cell::{Cell, Ref, RefCell};
 use std::io;
@@ -83,7 +83,7 @@ mod tests {
 
     #[test]
     fn a_broken_file_is_kept_beside_the_new_one() {
-        let dir = std::env::temp_dir().join(format!("solis-store-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mwt-store-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let store: Store<BTreeMap<String, i32>> = Store::new(&dir, "a.toml", "deneme");
         store.change(|map| map.insert("bir".into(), 1));

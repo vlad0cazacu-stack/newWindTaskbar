@@ -30,7 +30,7 @@ const FRAME: Duration = Duration::from_millis(15);
 const STEPS: i32 = 6;
 /// Kenardaki pencerenin kalınlığı, fiziksel piksel.
 const THIN: i32 = 2;
-const CLASS: PCWSTR = w!("SolisEdge");
+const CLASS: PCWSTR = w!("mWTEdge");
 
 /// Bütün barların ortak yanı: öndeki pencereyi dinleyen kanca.
 #[derive(Default)]

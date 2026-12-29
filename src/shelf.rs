@@ -423,7 +423,7 @@ mod tests {
 
     #[test]
     fn dragged_files_arrive_with_their_whole_path() {
-        let folder = std::env::temp_dir().join(format!("solis-raf-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("mwt-raf-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
         let files: Vec<String> = ["ilk dosya.txt", "şöğüı.png"].map(|n| folder.join(n).to_string_lossy().into_owned()).to_vec();
         files.iter().for_each(|f| std::fs::write(f, "x").unwrap());
@@ -442,7 +442,7 @@ mod tests {
     fn only_really_missing_files_leave_the_shelf() {
         let here = std::env::temp_dir();
         assert!(!is_gone(&here));
-        assert!(is_gone(&here.join("solis-olmayan-dosya")));
+        assert!(is_gone(&here.join("mwt-olmayan-dosya")));
         assert!(!is_gone(&here.join("olmayan-klasör").join("dosya")));
     }
 }

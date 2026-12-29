@@ -1,7 +1,7 @@
 import { Bezel, Theme, Glass, WinLogo, Badge, Toggle, Chip, Trail } from "theme.slint";
 import { SwitchCard } from "studio.slint";
 
-// İlk açılışta bir kez sorulur: Windows'un hangi işleri Solis'e geçsin?
+// İlk açılışta bir kez sorulur: Windows'un hangi işleri mWT'ye geçsin?
 export component Welcome inherits Window {
     // Pencerenin boyu; küçük ekranda daha azı verilir.
     in property <length> space-width: 460px;
@@ -12,7 +12,7 @@ export component Welcome inherits Window {
     // Windows'a dokunmadan bakmak isteyen.
     callback try-out();
 
-    title: "Solis'e hoş geldin";
+    title: "mWT'ye hoş geldin";
     no-frame: true;
     background: transparent;
     default-font-family: Theme.font;
@@ -28,8 +28,8 @@ export component Welcome inherits Window {
         Glass { }
         Bezel { corner: parent.border-radius; }
         WinLogo { x: 24px; y: 24px; size: 44px; shown: true; }
-        Text { x: 82px; y: 24px; text: @tr("Solis'e hoş geldin"); color: Theme.text; font-size: 20px; font-weight: 700; }
-        Text { x: 82px; y: 51px; text: @tr("Windows'un hangi işlerini Solis yapsın?"); color: Theme.muted; font-size: 13px; }
+        Text { x: 82px; y: 24px; text: @tr("mWT'ye hoş geldin"); color: Theme.text; font-size: 20px; font-weight: 700; }
+        Text { x: 82px; y: 51px; text: @tr("Windows'un hangi işlerini mWT yapsın?"); color: Theme.muted; font-size: 13px; }
 
         Trail { x: parent.width - 11px; top: list.y; view: list.height; full: list.content-height; at: list.content-y; }
         list := Flickable {

@@ -279,7 +279,7 @@ fn compose(from: &str, out: &Outgoing, now: SystemTime) -> String {
     let stamp = now.duration_since(UNIX_EPOCH).unwrap_or_default();
     let id = |text: &str| text.chars().filter(|c| c.is_ascii_graphic() || *c == ' ').collect::<String>();
     let mut head = format!(
-        "From: <{from}>\r\nTo: <{}>\r\nSubject: {}\r\nDate: {}\r\nMessage-ID: <{:x}.solis@{}>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n",
+        "From: <{from}>\r\nTo: <{}>\r\nSubject: {}\r\nDate: {}\r\nMessage-ID: <{:x}.mwt@{}>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n",
         out.to,
         mime::header(&out.subject),
         crate::calendar::mail_date(stamp.as_secs() as i64),
@@ -320,7 +320,7 @@ fn send(account: &Account, password: &str, out: &Outgoing) -> Result<(), String>
         // Bu kapıda konuşma düz başlar, şifreye ilk iş geçilir.
         let mut plain = BufReader::new(stream.try_clone().map_err(text)?);
         reply(&mut plain, '2')?;
-        for command in ["EHLO solis\r\n", "STARTTLS\r\n"] {
+        for command in ["EHLO mwt\r\n", "STARTTLS\r\n"] {
             stream.write_all(command.as_bytes()).map_err(text)?;
             reply(&mut plain, '2')?;
         }
@@ -344,7 +344,7 @@ fn deliver(tls: Tls, greets: bool, account: &Account, password: &str, out: &Outg
         writer.write_all(command.as_bytes()).map_err(text)?;
         reply(&mut reader, expected)
     };
-    say("EHLO solis\r\n".into(), '2')?;
+    say("EHLO mwt\r\n".into(), '2')?;
     let key = mime::base64(format!("\0{}\0{password}", account.address).as_bytes());
     say(format!("AUTH PLAIN {key}\r\n"), '2').map_err(|_| tr("Adres ya da uygulama şifresi kabul edilmedi").to_owned())?;
     say(format!("MAIL FROM:<{}>\r\n", account.address), '2')?;
@@ -820,7 +820,7 @@ mod tests {
     fn server(script: &'static [(&'static str, &'static str)]) -> (Tls, std::thread::JoinHandle<Vec<String>>) {
         use crate::tls::Identity;
         static KEYS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
-        let key = format!("Solis deneme posta {} {}", std::process::id(), KEYS.fetch_add(1, std::sync::atomic::Ordering::SeqCst));
+        let key = format!("mWT deneme posta {} {}", std::process::id(), KEYS.fetch_add(1, std::sync::atomic::Ordering::SeqCst));
         let identity = Arc::new(Identity::new("deneme", &key, None).unwrap());
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let address = listener.local_addr().unwrap();

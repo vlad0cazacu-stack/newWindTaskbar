@@ -23,24 +23,24 @@ const STEPS: usize = 60;
 pub type Switch = (&'static str, &'static str, &'static str, fn(&Config) -> bool, fn(&mut Config));
 
 pub const SWITCHES: [Switch; 16] = [
-    ("\u{E90E}", "Windows görev çubuğunu gizle", "Solis kapanınca kendiliğinden geri gelir", |c| c.hide_windows_taskbar, |c| {
+    ("\u{E90E}", "Windows görev çubuğunu gizle", "mWT kapanınca kendiliğinden geri gelir", |c| c.hide_windows_taskbar, |c| {
         c.hide_windows_taskbar = !c.hide_windows_taskbar
     }),
     ("\u{E740}", "Pencere ekranı kaplayınca gizlensin", "Fareyi ekranın kenarına götürünce geri gelir", |c| c.hide_for_maximized, |c| {
         c.hide_for_maximized = !c.hide_for_maximized
     }),
     ("\u{E721}", "Win tuşu Uygulamalar'ı açsın", "Kapalıyken Windows'un Başlat menüsü açılır", |c| c.replace_start, |c| c.replace_start = !c.replace_start),
-    ("\u{E7C4}", "Alt+Tab'ı Solis göstersin", "Arama ve pencere kapatma düğmesiyle", |c| c.replace_alt_tab, |c| c.replace_alt_tab = !c.replace_alt_tab),
+    ("\u{E7C4}", "Alt+Tab'ı mWT göstersin", "Arama ve pencere kapatma düğmesiyle", |c| c.replace_alt_tab, |c| c.replace_alt_tab = !c.replace_alt_tab),
     ("\u{E790}", "Her widget kendi renginde", "Kapalıyken hepsi vurgu renginde olur", |c| c.widget_colors, |c| c.widget_colors = !c.widget_colors),
     ("\u{E9D9}", "Göstergeler hep canlı kalsın", "Kapalıyken fare barın üstündeyken canlanır", |c| c.live_gauges, |c| c.live_gauges = !c.live_gauges),
     ("\u{E90D}", "Masaüstü düğmesi", "Barın sonundaki ince şerit", |c| c.show_desktop, |c| c.show_desktop = !c.show_desktop),
     ("\u{E767}", "Alarm ve sayaç ses çıkarsın", "Süre bitince kısa bir ses", |c| c.timer_sound, |c| c.timer_sound = !c.timer_sound),
     ("\u{E7E8}", "Bilgisayarla birlikte açılsın", "Oturum açılınca bar hazır olur", |c| c.start_with_windows, |c| c.start_with_windows = !c.start_with_windows),
     ("\u{E7F4}", "Bar bütün ekranlarda dursun", "Birden çok ekran bağlıyken her birinde", |c| c.every_screen, |c| c.every_screen = !c.every_screen),
-    ("\u{E77F}", "Win+V'yi Solis açsın", "Kopyaladıkların bellekte durur, sabitlediklerin kalır", |c| c.replace_clipboard, |c| c.replace_clipboard = !c.replace_clipboard),
+    ("\u{E77F}", "Win+V'yi mWT açsın", "Kopyaladıkların bellekte durur, sabitlediklerin kalır", |c| c.replace_clipboard, |c| c.replace_clipboard = !c.replace_clipboard),
     ("\u{E722}", "Ekran görüntüsü dinamik adada belirsin", "Oradan istediğin yere sürüklenir", |c| c.show_captures, |c| c.show_captures = !c.show_captures),
     ("\u{F133}", "Yılbaşı efekti", "Barın üstüne renkli ışıklar asılır", |c| c.snow, |c| c.snow = !c.snow),
-    ("\u{E995}", "Ses tuşlarında Solis göstergesi", "Windows'un ses kutusu çıkmaz, ses adada görünür", |c| c.replace_volume, |c| c.replace_volume = !c.replace_volume),
+    ("\u{E995}", "Ses tuşlarında mWT göstergesi", "Windows'un ses kutusu çıkmaz, ses adada görünür", |c| c.replace_volume, |c| c.replace_volume = !c.replace_volume),
     ("\u{EA8F}", "Bildirimler adada belirsin", "Gelen bildirim adada birkaç saniye görünür", |c| c.show_news, |c| c.show_news = !c.show_news),
     ("\u{E8BE}", "Hafif mod", "Süsler kıpırdamaz; enerji tasarrufu açıkken de böyledir", |c| c.calm, |c| c.calm = !c.calm),
 ];
@@ -138,8 +138,7 @@ pub fn show(ui: &Studio, config: &Config, tone: crate::palette::Tone, light: boo
     ui.set_align(place(Align::ALL, config.align));
     ui.set_languages(names(Language::ALL, Language::title));
     ui.set_language(place(Language::ALL, config.language));
-    ui.set_version(crate::update::VERSION.into());
-    ui.set_from_store(crate::packaged::on());
+    ui.set_version(env!("CARGO_PKG_VERSION").into());
     ui.set_switches(list(
         SWITCHES.iter().map(|switch| switch_card(switch, config)).collect(),
     ));
@@ -175,7 +174,6 @@ impl StudioBox {
         ui.on_pick_edge(|i| pick(move |c| c.edge = Edge::ALL[i as usize]));
         ui.on_pick_align(|i| pick(move |c| c.align = Align::ALL[i as usize]));
         ui.on_pick_language(|i| pick(move |c| c.language = Language::ALL[i as usize]));
-        ui.on_update(|| _ = with_app(|app| app.updater.press(app)));
         ui.on_undo(|| _ = with_app(|app| app.studio.step(app, -1)));
         ui.on_redo(|| _ = with_app(|app| app.studio.step(app, 1)));
         ui.on_new_folder(|| _ = with_app(crate::folders::create));

@@ -43,7 +43,7 @@ pub fn hide() -> io::Result<()> {
     Ok(())
 }
 
-/// Solis kapanıp hemen açılınca Windows bazen "otomatik gizle" dediği halde
+/// mWT kapanıp hemen açılınca Windows bazen "otomatik gizle" dediği halde
 /// çubuğunun yerini boşaltmıyor. Ayarı kapatıp açmak yeri geri verir.
 pub fn free_space(done: impl FnOnce() + 'static) {
     let Some(tray) = primary().filter(|_| HIDDEN.load(Ordering::Relaxed)) else { return done() };
@@ -191,7 +191,7 @@ mod tests {
     use super::*;
 
     fn temp(name: &str) -> PathBuf {
-        let file = std::env::temp_dir().join(format!("solis-{name}-{}", std::process::id()));
+        let file = std::env::temp_dir().join(format!("mwt-{name}-{}", std::process::id()));
         let _ = fs::remove_file(&file);
         file
     }

@@ -59,7 +59,7 @@ mod tests {
 
     #[test]
     fn only_the_files_that_matter_wake_us() {
-        let dir = std::env::temp_dir().join(format!("solis-izle-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mwt-izle-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let (send, receive) = channel();
         directory(&dir, |name| name.ends_with(".toml"), move || _ = send.send(()));

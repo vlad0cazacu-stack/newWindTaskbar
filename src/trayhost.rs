@@ -35,7 +35,7 @@ const RAISE: u32 = WM_APP + 1;
 
 /// Uygulamaların `ITaskbarList` ile söylediklerinin geldiği pencerenin adı.
 const BAND: PCWSTR = w!("TaskbandHWND");
-const BAND_CLASS: PCWSTR = w!("SolisBand");
+const BAND_CLASS: PCWSTR = w!("mWTBand");
 /// Belgelenmemiş ama Windows 7'den beri aynı: oran 0 ile `FULL` arası, durum `TBPFLAG`.
 const PROGRESS_VALUE: u32 = WM_USER + 64;
 const PROGRESS_STATE: u32 = WM_USER + 65;
@@ -297,7 +297,7 @@ unsafe extern "system" fn listen(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: L
         },
         _ => {}
     }
-    // Solis kapanınca Windows'un çubuğu kaldığı yerden sürdürsün.
+    // mWT kapanınca Windows'un çubuğu kaldığı yerden sürdürsün.
     if (shell || PLAIN.contains(&number))
         && let Some(tray) = windows_own()
     {

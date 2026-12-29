@@ -1,5 +1,5 @@
 //! Bilgisayarla birlikte açılma. Program, taşınıp silinmesin diye
-//! `%USERPROFILE%\.solis\bin` klasörüne kopyalanır, Windows oradan açar.
+//! `%USERPROFILE%\.mwt\bin` klasörüne kopyalanır, Windows oradan açar.
 //!
 //! Windows `Run` listesini tek tek ve sırayla açar, sona kalan bir dakika
 //! bekler. Zamanlanmış görev ise oturum açılır açılmaz çalışır; asıl yol odur.
@@ -26,14 +26,14 @@ const RUN: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 const APPROVED: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run";
 /// Eski sürümlerin bıraktığı kayıt; Windows bunu `Run`'dan da sonra çalıştırıyor.
 const LAST: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce";
-const NAME: &str = "Solis";
+const NAME: &str = "mWT";
 /// Programın eski adı; onunla kurulmuş kayıtlar silinir ki iki bar açılmasın.
 const OLD_NAME: &str = "Feta";
 const LOGON: &str = "--logon";
 
 /// Denemelerde bilgisayarın açılışına dokunulmaz.
 pub fn testing() -> bool {
-    static ON: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| std::env::var_os("SOLIS_TEST").is_some());
+    static ON: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| std::env::var_os("MWT_TEST").is_some());
     *ON
 }
 
@@ -42,7 +42,7 @@ pub fn at_logon() -> bool {
     std::env::args().skip(1).eq([LOGON])
 }
 
-/// Kullanıcı Solis'i Görev Yöneticisi'nin başlangıç listesinden kapattıysa görev de açmaz.
+/// Kullanıcı mWT'yi Görev Yöneticisi'nin başlangıç listesinden kapattıysa görev de açmaz.
 pub fn is_refused() -> bool {
     at_logon() && turned_off(registry::bytes(APPROVED, NAME))
 }
@@ -80,7 +80,7 @@ pub fn sync(on: bool) {
 
 fn enable() -> io::Result<()> {
     let folder = crate::config::dir()?.join("bin");
-    let installed = folder.join("solis.exe");
+    let installed = folder.join("mwt.exe");
     let current = std::env::current_exe()?;
     if !same(&current, &installed) {
         fs::create_dir_all(&folder)?;
@@ -191,7 +191,7 @@ fn definition(user: &str, program: &Path) -> String {
     let program = escape(&program.display().to_string());
     format!(
         "<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\
-         <RegistrationInfo><Description>Solis görev çubuğunu oturum açılınca başlatır.</Description></RegistrationInfo>\
+         <RegistrationInfo><Description>mWT görev çubuğunu oturum açılınca başlatır.</Description></RegistrationInfo>\
          <Triggers><LogonTrigger><UserId>{user}</UserId></LogonTrigger></Triggers>\
          <Principals><Principal id=\"Author\"><UserId>{user}</UserId><LogonType>InteractiveToken</LogonType></Principal></Principals>\
          <Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\
@@ -214,9 +214,9 @@ mod tests {
 
     #[test]
     fn a_running_program_can_be_replaced() {
-        let dir = std::env::temp_dir().join(format!("solis-kur-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mwt-kur-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
-        let (installed, next) = (dir.join("solis.exe"), dir.join("yeni-surum"));
+        let (installed, next) = (dir.join("mwt.exe"), dir.join("yeni-surum"));
         fs::copy("C:\\Windows\\System32\\ping.exe", &installed).unwrap();
         fs::write(&next, "yeni").unwrap();
         let mut running = std::process::Command::new(&installed).args(["-n", "30", "127.0.0.1"]).stdout(std::process::Stdio::null()).spawn().unwrap();
@@ -231,7 +231,7 @@ mod tests {
 
     #[test]
     fn odd_folder_names_stay_valid_xml() {
-        assert!(definition("S-1-5-21", Path::new("C:\\R&D\\solis.exe")).contains("<Command>C:\\R&amp;D\\solis.exe</Command>"));
+        assert!(definition("S-1-5-21", Path::new("C:\\R&D\\mwt.exe")).contains("<Command>C:\\R&amp;D\\mwt.exe</Command>"));
     }
 
     #[test]
@@ -239,7 +239,7 @@ mod tests {
     fn task_comes_and_goes() {
         let done = std::sync::mpsc::channel();
         crate::catalog::worker(move || {
-            let name = format!("Solis deneme {}", std::process::id());
+            let name = format!("mWT deneme {}", std::process::id());
             let result = add_task(&name, Path::new("C:\\Windows\\System32\\whoami.exe")).and_then(|()| {
                 let found = String::from_utf16_lossy(&unsafe { tasks()?.GetTask(&BSTR::from(name.as_str()))?.Xml()? });
                 remove_task(&name)?;

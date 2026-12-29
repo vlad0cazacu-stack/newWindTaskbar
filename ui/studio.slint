@@ -1,4 +1,4 @@
-import { Bezel, Theme, Trail, Icon, IconButton, Badge, Mark, Chip, Slider, Field, Toggle, Glass, Photo } from "theme.slint";
+import { WinLogo, Bezel, Theme, Trail, Icon, IconButton, Badge, Mark, Chip, Slider, Field, Toggle, Glass, Photo } from "theme.slint";
 
 export struct PaletteItem {
     icon: image,
@@ -172,13 +172,7 @@ export component Studio inherits Window {
     in property <int> language;
     in-out property <bool> choosing-language;
     in property <string> version;
-    // Programı Microsoft Store güncelliyor.
-    in property <bool> from-store;
-    in property <string> update-note;
-    in property <bool> update-busy;
-    in property <bool> update-ready;
     callback pick-language(int);
-    callback update();
     in property <bool> can-undo;
     in property <bool> can-redo;
 
@@ -208,7 +202,7 @@ export component Studio inherits Window {
         shelf.content-y = 0px;
     }
 
-    title: "Solis düzenleme";
+    title: "mWT düzenleme";
     no-frame: true;
     background: transparent;
     default-font-family: Theme.font;
@@ -572,26 +566,13 @@ export component Studio inherits Window {
                 height: 40px;
                 border-radius: 13px;
                 background: Theme.pill;
-                Badge { x: 8px; size: 26px; glyph: "\u{E895}"; tint: root.update-ready ? Theme.accent : Theme.muted; }
+                WinLogo { x: 9px; y: (parent.height - self.height) / 2; size: 24px; }
                 VerticalLayout {
                     x: 44px;
-                    width: parent.width - 190px;
+                    width: parent.width - 60px;
                     alignment: center;
-                    Text { text: "Solis " + root.version; color: Theme.text; font-size: 12px; font-weight: 600; }
-                    Text {
-                        text: root.from-store ? @tr("Güncellemeler Microsoft Store'dan gelir.") : root.update-note != "" ? root.update-note : @tr("Yeni sürüme yalnızca sen basınca bakılır, hiçbir bilgi gönderilmez.");
-                        color: root.update-ready ? Theme.accent : Theme.muted;
-                        font-size: 10px;
-                        overflow: elide;
-                    }
-                }
-                if !root.from-store: Chip {
-                    x: parent.width - self.width - 7px;
-                    width: 128px;
-                    filled: root.update-ready;
-                    enabled: !root.update-busy;
-                    text: root.update-ready ? @tr("Güncelle") : @tr("Denetle");
-                    clicked => { root.update(); }
+                    Text { text: "mWT " + root.version; color: Theme.text; font-size: 12px; font-weight: 600; }
+                    Text { text: "modern windows taskbar"; color: Theme.muted; font-size: 10px; overflow: elide; }
                 }
             }
             // Dil listesi, kutusunun hemen altında açılır; başka yere tıklamak kapatır.

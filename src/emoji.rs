@@ -180,7 +180,7 @@ mod tests {
 
     #[test]
     fn emoji_are_found_in_two_languages() {
-        let book = Book::new(&std::env::temp_dir().join("solis-emoji-yok"));
+        let book = Book::new(&std::env::temp_dir().join("mwt-emoji-yok"));
         assert!(ALL.len() > 1200 && (1..=8).all(|g| ALL.iter().filter(|e| e.group == g).count() > 80));
         assert_eq!(book.find("kalp kirmizi", 0)[0].0, "❤️");
         assert!(book.find("rocket", 0).iter().any(|(e, _)| e == "🚀"));

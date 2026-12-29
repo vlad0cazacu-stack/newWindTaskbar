@@ -99,7 +99,7 @@ mod tests {
     #[test]
     fn index_answers() {
         unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) }.unwrap();
-        for word in ["solis", "oyun", "epic", "resim"] {
+        for word in ["mwt", "oyun", "epic", "resim"] {
             let found = find(word, 3).unwrap();
             assert!(found.len() <= 3);
             // Dizin silinen dosyayı bir süre daha hatırlayabilir, ama bulunduğu klasör gerçek olmalı.

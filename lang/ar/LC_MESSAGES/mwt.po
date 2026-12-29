@@ -1,4 +1,4 @@
-# Solis. Kaynak dil Türkçedir.
+# mWT. Kaynak dil Türkçedir.
 msgid ""
 msgstr ""
 "Language: ar\n"
@@ -887,8 +887,8 @@ msgstr "المظهر والسلوك"
 msgid "Görev Yöneticisi"
 msgstr "إدارة المهام"
 
-msgid "Solis'i kapat"
-msgstr "إغلاق Solis"
+msgid "mWT'yi kapat"
+msgstr "إغلاق mWT"
 
 msgid "Yeni pencere"
 msgstr "نافذة جديدة"
@@ -1316,8 +1316,8 @@ msgstr "موضع الشريط"
 msgid "Windows görev çubuğunu gizle"
 msgstr "إخفاء شريط مهام Windows"
 
-msgid "Solis kapanınca kendiliğinden geri gelir"
-msgstr "يعود عند إغلاق Solis"
+msgid "mWT kapanınca kendiliğinden geri gelir"
+msgstr "يعود عند إغلاق mWT"
 
 msgid "Pencere ekranı kaplayınca gizlensin"
 msgstr "الإخفاء عند تكبير نافذة"
@@ -1331,8 +1331,8 @@ msgstr "مفتاح Win يفتح التطبيقات"
 msgid "Kapalıyken Windows'un Başlat menüsü açılır"
 msgstr "عند إيقافه يفتح قائمة ابدأ في Windows"
 
-msgid "Alt+Tab'ı Solis göstersin"
-msgstr "‏Solis يعرض Alt+Tab"
+msgid "Alt+Tab'ı mWT göstersin"
+msgstr "‏mWT يعرض Alt+Tab"
 
 msgid "Arama ve pencere kapatma düğmesiyle"
 msgstr "مع البحث وزر الإغلاق"
@@ -1373,8 +1373,8 @@ msgstr "الشريط على كل الشاشات"
 msgid "Birden çok ekran bağlıyken her birinde"
 msgstr "على كل واحدة عند توصيل عدة شاشات"
 
-msgid "Win+V'yi Solis açsın"
-msgstr "‏Solis يفتح Win+V"
+msgid "Win+V'yi mWT açsın"
+msgstr "‏mWT يفتح Win+V"
 
 msgid "Kopyaladıkların bellekte durur, sabitlediklerin kalır"
 msgstr "تبقى النسخ في الذاكرة، ويُحفظ المثبت منها"
@@ -1642,33 +1642,6 @@ msgstr "لا"
 
 msgid "Bir bardak ekle"
 msgstr "إضافة كوب"
-
-msgid "Bakılıyor…"
-msgstr "جارٍ التحقق…"
-
-msgid "İndiriliyor…"
-msgstr "جارٍ التنزيل…"
-
-msgid "{} hazır"
-msgstr "‏{} جاهز"
-
-msgid "En yeni sürümü kullanıyorsun"
-msgstr "لديك أحدث إصدار"
-
-msgid "Yayınlanan sürüm okunamadı"
-msgstr "تعذرت قراءة الإصدار المنشور"
-
-msgid "Henüz yayınlanmış bir sürüm yok"
-msgstr "لم يُنشر أي إصدار بعد"
-
-msgid "GitHub {} döndürdü"
-msgstr "أعاد GitHub الرد {}"
-
-msgid "İnen dosya bozuk, kurulmadı"
-msgstr "الملف المنزَّل تالف ولم يُثبَّت"
-
-msgid "Yeni sürüm yerine konamadı"
-msgstr "تعذر وضع الإصدار الجديد في مكانه"
 
 msgid "İyi"
 msgstr "جيد"
@@ -2546,18 +2519,6 @@ msgstr "‏{} بكسل"
 msgid "Dil"
 msgstr "اللغة"
 
-msgid "Güncellemeler Microsoft Store'dan gelir."
-msgstr "تصل التحديثات من Microsoft Store."
-
-msgid "Yeni sürüme yalnızca sen basınca bakılır, hiçbir bilgi gönderilmez."
-msgstr "لا يُبحث عن إصدارات جديدة إلا عند نقرك، ولا تُرسل أي معلومات."
-
-msgid "Güncelle"
-msgstr "تحديث"
-
-msgid "Denetle"
-msgstr "تحقق"
-
 msgid "Bara sürükle veya tıkla. Kaldırmak için bardan dışarı çek."
 msgstr "اسحب إلى الشريط أو انقر. للإزالة اسحبها خارج الشريط."
 
@@ -2645,9 +2606,6 @@ msgstr "مؤقت"
 msgid "Alarm"
 msgstr "المنبه"
 
-msgid "Kuruldu, yeniden başlatılıyor"
-msgstr "تم التثبيت، تجري إعادة التشغيل"
-
 msgid "Ekran görüntüsü"
 msgstr "لقطة شاشة"
 
@@ -2705,11 +2663,11 @@ msgstr "النص الشبيه بكلمة مرور لا يُحفظ على الق�
 msgid "Açılamadı"
 msgstr "تعذر الفتح"
 
-msgid "Solis'e hoş geldin"
-msgstr "مرحبًا بك في Solis"
+msgid "mWT'ye hoş geldin"
+msgstr "مرحبًا بك في mWT"
 
-msgid "Windows'un hangi işlerini Solis yapsın?"
-msgstr "ما الذي يتولاه Solis بدل Windows؟"
+msgid "Windows'un hangi işlerini mWT yapsın?"
+msgstr "ما الذي يتولاه mWT بدل Windows؟"
 
 msgid "Denerken Windows'un görev çubuğu ve tuşları olduğu gibi kalır. Hepsini sonra Düzenle > Davranış'tan değiştirebilirsin."
 msgstr "أثناء التجربة يبقى شريط مهام Windows ومفاتيحه كما هي. يمكنك تغيير كل ذلك لاحقًا من تحرير > السلوك."
@@ -3065,11 +3023,11 @@ msgstr "عمليات البحث كثيرة الآن، حاول بعد قليل"
 msgid "Güneş arkadaş"
 msgstr "صديقتي الشمس"
 
-msgid "Solis'in güneşi barda yaşar: zıplar, göz kırpar, müzikte dans eder, gece uyur. Tıklayınca coşar."
-msgstr "شمس Solis تعيش على الشريط: تقفز وتغمز وترقص مع الموسيقى وتنام ليلًا. انقر عليها فتبتهج."
+msgid "mWT'nin güneşi barda yaşar: zıplar, göz kırpar, müzikte dans eder, gece uyur. Tıklayınca coşar."
+msgstr "شمس mWT تعيش على الشريط: تقفز وتغمز وترقص مع الموسيقى وتنام ليلًا. انقر عليها فتبتهج."
 
-msgid "Ses tuşlarında Solis göstergesi"
-msgstr "مؤشر Solis لأزرار الصوت"
+msgid "Ses tuşlarında mWT göstergesi"
+msgstr "مؤشر mWT لأزرار الصوت"
 
 msgid "Windows'un ses kutusu çıkmaz, ses adada görünür"
 msgstr "لا يظهر مربع صوت Windows، ويظهر المستوى في الجزيرة"

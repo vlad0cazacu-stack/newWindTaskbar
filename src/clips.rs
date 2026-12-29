@@ -1,5 +1,5 @@
 //! Kopyalama geçmişi: yazılar, resimler ve dosyalar. Yalnızca bellekte durur,
-//! internete hiç çıkmaz; Solis kapanınca silinir. Sabitlenenler kalır, onları
+//! internete hiç çıkmaz; mWT kapanınca silinir. Sabitlenenler kalır, onları
 //! `pins` şifreleyip diske yazar. Win+V ile açılır, seçilen o an yazılan
 //! pencereye yapıştırılır.
 

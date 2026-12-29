@@ -2511,6 +2511,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "mwt"
+version = "1.3.0"
+dependencies = [
+ "embed-manifest",
+ "image",
+ "png",
+ "raw-window-handle",
+ "serde",
+ "serde_json",
+ "slint",
+ "slint-build",
+ "softbuffer",
+ "toml",
+ "windows 0.101.0",
+ "windows-core 0.101.0",
+]
+
+[[package]]
 name = "naga"
 version = "30.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4011,24 +4029,6 @@ dependencies = [
  "web-sys",
  "windows-sys 0.61.2",
  "x11rb",
-]
-
-[[package]]
-name = "solis"
-version = "1.3.0"
-dependencies = [
- "embed-manifest",
- "image",
- "png",
- "raw-window-handle",
- "serde",
- "serde_json",
- "slint",
- "slint-build",
- "softbuffer",
- "toml",
- "windows 0.101.0",
- "windows-core 0.101.0",
 ]
 
 [[package]]

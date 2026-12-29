@@ -88,7 +88,7 @@ fn file_name(path: &str) -> String {
 
 /// Windows'un kendi simgeleri (ses, ağ) hızlı ayarlarda var.
 fn is_windows_own(path: &str) -> bool {
-    path.contains("\\windows\\") || path.ends_with("\\solis.exe")
+    path.contains("\\windows\\") || path.ends_with("\\mwt.exe")
 }
 
 /// Yeniden çalıştırmanın ikinci bir kopya açacağı genel programlar.

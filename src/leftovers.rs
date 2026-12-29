@@ -23,7 +23,7 @@ pub fn is_status_line() -> bool {
 /// Geride bir şey yoksa hiçbir dosyaya dokunmaz.
 pub fn clean() {
     // Deneme kopyası gerçek anahtarlara dokunmasın.
-    let owner = if autostart::testing() { "Solis deneme" } else { "Solis" };
+    let owner = if autostart::testing() { "mWT deneme" } else { "mWT" };
     for name in ["gmail", "takvim", "github", "linear", "stripe", "shopify", "youtube", "deepseek"] {
         let _ = unsafe { CredDeleteW(&HSTRING::from(format!("{owner}/{name}")), CRED_TYPE_GENERIC, None) };
     }
@@ -37,8 +37,8 @@ pub fn clean() {
     let Some(new) = without_line(&old) else { return };
     match config::write(&path, &new) {
         // Satır eklenirken alınan yedek.
-        Ok(()) => _ = fs::remove_file(path.with_extension("json.solis-yedek")),
-        Err(e) => crate::log(&format!("Claude Code'un ayarındaki Solis satırı silinemedi: {e}")),
+        Ok(()) => _ = fs::remove_file(path.with_extension("json.mwt-yedek")),
+        Err(e) => crate::log(&format!("Claude Code'un ayarındaki mWT satırı silinemedi: {e}")),
     }
 }
 
@@ -117,7 +117,7 @@ mod tests {
     #[test]
     fn other_settings_survive_word_for_word() {
         // Claude Code dosyayı kendi biçimiyle yeniden yazmış.
-        let ours = "\"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"\\\"C:/a b/solis.exe\\\" --claude-limits\"\n  }";
+        let ours = "\"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"\\\"C:/a b/mwt.exe\\\" --claude-limits\"\n  }";
         assert_eq!(without_line(&format!("{{\n  \"a\": \"}},\",\n  {ours},\n  \"b\": [1, 2]\n}}")).unwrap(), "{\n  \"a\": \"},\",\n  \"b\": [1, 2]\n}");
         assert_eq!(without_line(&format!("{{\n  \"a\": 1,\n  {ours}\n}}")).unwrap(), "{\n  \"a\": 1\n}");
         assert_eq!(without_line(&format!("{{\"a\": 1, {ours}, \"b\": 2}}")).unwrap(), "{\"a\": 1, \"b\": 2}");

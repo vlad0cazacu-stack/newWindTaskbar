@@ -50,7 +50,7 @@ fn wanted(config: &Config, all: &[Monitor]) -> Vec<String> {
         return Vec::new();
     }
     let primary = all.iter().find(|m| m.primary);
-    let pretend = primary.filter(|_| crate::autostart::testing() && std::env::var_os("SOLIS_TWIN").is_some());
+    let pretend = primary.filter(|_| crate::autostart::testing() && std::env::var_os("MWT_TWIN").is_some());
     // Görüntüyü yineleyen ekranlar Windows'ta zaten tek ekrandır.
     let others = all.iter().filter(|m| !m.primary).map(|m| m.name.clone());
     others.chain(pretend.map(|m| format!("{}{PRETEND}", m.name))).collect()

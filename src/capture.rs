@@ -159,7 +159,7 @@ fn folder() -> PathBuf {
     {
         return dir.join("captures");
     }
-    std::env::temp_dir().join("Solis")
+    std::env::temp_dir().join("mWT")
 }
 
 /// Önceki açılıştan kalan geçici görüntüler. Bırakılan uygulama dosyayı çoktan

@@ -328,11 +328,11 @@ mod tests {
         assert_eq!((width, height), (56, 54));
     }
 
-    /// `SOLIS_OCR=resim.ppm cargo test ocr -- --ignored --nocapture`
+    /// `MWT_OCR=resim.ppm cargo test ocr -- --ignored --nocapture`
     #[test]
     #[ignore = "verilen resimdeki yazıyı okur"]
     fn ocr() {
-        let file = std::fs::read(std::env::var("SOLIS_OCR").unwrap()).unwrap();
+        let file = std::fs::read(std::env::var("MWT_OCR").unwrap()).unwrap();
         let mut lines = file.splitn(4, |b| *b == b'\n');
         let mut line = || std::str::from_utf8(lines.next().unwrap()).unwrap().to_owned();
         let (_, size, _) = (line(), line(), line());

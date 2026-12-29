@@ -1,6 +1,6 @@
 //! Yapay zekâ programlarının kullanım limitleri. Her sayı programın kendisine
 //! sorulur: Claude Code, Codex ve Antigravity kendi girişleriyle cevap verir.
-//! Solis onların anahtarlarını okumaz, ayarlarına dokunmaz; sormak limitten yemez.
+//! mWT onların anahtarlarını okumaz, ayarlarına dokunmaz; sormak limitten yemez.
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::os::windows::io::AsRawHandle;
@@ -92,7 +92,7 @@ impl Tool {
                 claude(&answer).ok_or(if signed_in { Problem::Silent } else { Problem::SignedOut })
             }
             Self::Codex => {
-                let hello = json!({"id": 1, "method": "initialize", "params": {"clientInfo": {"name": "solis", "version": env!("CARGO_PKG_VERSION")}}});
+                let hello = json!({"id": 1, "method": "initialize", "params": {"clientInfo": {"name": "mwt", "version": env!("CARGO_PKG_VERSION")}}});
                 let questions = [hello, json!({"method": "initialized"}), json!({"id": 2, "method": "account/rateLimits/read"})];
                 let answer = talk(exe, &["app-server"], &questions, |line| line["id"] == 2)?;
                 codex(&answer).ok_or_else(|| reason(&answer["error"]["message"]))

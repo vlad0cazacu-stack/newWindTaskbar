@@ -1,4 +1,4 @@
-//! Notlar: `%USERPROFILE%\.solis\notes.toml`. Eski tek notluk `not.txt`
+//! Notlar: `%USERPROFILE%\.mwt\notes.toml`. Eski tek notluk `not.txt`
 //! ilk açılışta içeri alınır ve yerinde bırakılır.
 
 use std::cell::{Cell, RefCell};
@@ -287,7 +287,7 @@ mod tests {
 
     #[test]
     fn books_and_items_are_kept() {
-        let dir = std::env::temp_dir().join(format!("solis-books-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mwt-books-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let notes = Notes::new(&dir);
         notes.add_item(" süt ");
@@ -310,7 +310,7 @@ mod tests {
 
     #[test]
     fn notes_open_close_and_come_back() {
-        let dir = std::env::temp_dir().join(format!("solis-notes-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mwt-notes-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("not.txt"), "eski not\r\nikinci satır").unwrap();
         let notes = Notes::new(&dir);

@@ -443,7 +443,7 @@ impl Apps {
     }
 
     /// Öndeki uygulamanın yolu ya da mağaza kimliği. Masaüstü, Başlat gibi Windows
-    /// parçaları ve Solis'in kendisi sayılmaz.
+    /// parçaları ve mWT'nin kendisi sayılmaz.
     pub fn in_use(&self) -> Option<String> {
         let hwnd = foreground();
         if hwnd.is_invalid() || process_of(hwnd) == std::process::id() {
@@ -1275,7 +1275,7 @@ mod tests {
 
     #[test]
     fn an_app_that_moved_to_a_new_version_keeps_its_icon() {
-        let dir = std::env::temp_dir().join(format!("solis-simge-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mwt-simge-{}", std::process::id()));
         let new = dir.join("app-1.0.2");
         std::fs::create_dir_all(&new).unwrap();
         let windows = std::env::var("windir").unwrap();

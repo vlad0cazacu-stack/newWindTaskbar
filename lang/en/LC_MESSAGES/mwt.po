@@ -1,4 +1,4 @@
-# Solis arayüzünün İngilizcesi. Kaynak dil Türkçedir.
+# mWT arayüzünün İngilizcesi. Kaynak dil Türkçedir.
 msgid ""
 msgstr ""
 "Language: en\n"
@@ -887,8 +887,8 @@ msgstr "Look & behavior"
 msgid "Görev Yöneticisi"
 msgstr "Task Manager"
 
-msgid "Solis'i kapat"
-msgstr "Quit Solis"
+msgid "mWT'yi kapat"
+msgstr "Quit mWT"
 
 msgid "Yeni pencere"
 msgstr "New window"
@@ -1316,8 +1316,8 @@ msgstr "Bar position"
 msgid "Windows görev çubuğunu gizle"
 msgstr "Hide the Windows taskbar"
 
-msgid "Solis kapanınca kendiliğinden geri gelir"
-msgstr "It comes back when Solis closes"
+msgid "mWT kapanınca kendiliğinden geri gelir"
+msgstr "It comes back when mWT closes"
 
 msgid "Pencere ekranı kaplayınca gizlensin"
 msgstr "Hide when a window is maximized"
@@ -1331,8 +1331,8 @@ msgstr "Win key opens Apps"
 msgid "Kapalıyken Windows'un Başlat menüsü açılır"
 msgstr "When off, it opens the Windows Start menu"
 
-msgid "Alt+Tab'ı Solis göstersin"
-msgstr "Solis shows Alt+Tab"
+msgid "Alt+Tab'ı mWT göstersin"
+msgstr "mWT shows Alt+Tab"
 
 msgid "Arama ve pencere kapatma düğmesiyle"
 msgstr "With search and close buttons"
@@ -1373,8 +1373,8 @@ msgstr "Bar on every display"
 msgid "Birden çok ekran bağlıyken her birinde"
 msgstr "On each one when several are connected"
 
-msgid "Win+V'yi Solis açsın"
-msgstr "Solis opens Win+V"
+msgid "Win+V'yi mWT açsın"
+msgstr "mWT opens Win+V"
 
 msgid "Kopyaladıkların bellekte durur, sabitlediklerin kalır"
 msgstr "Copies stay in memory, pinned ones are kept"
@@ -1642,33 +1642,6 @@ msgstr "No"
 
 msgid "Bir bardak ekle"
 msgstr "Add a glass"
-
-msgid "Bakılıyor…"
-msgstr "Checking…"
-
-msgid "İndiriliyor…"
-msgstr "Downloading…"
-
-msgid "{} hazır"
-msgstr "{} is ready"
-
-msgid "En yeni sürümü kullanıyorsun"
-msgstr "You have the latest version"
-
-msgid "Yayınlanan sürüm okunamadı"
-msgstr "Could not read the published version"
-
-msgid "Henüz yayınlanmış bir sürüm yok"
-msgstr "No version has been published yet"
-
-msgid "GitHub {} döndürdü"
-msgstr "GitHub returned {}"
-
-msgid "İnen dosya bozuk, kurulmadı"
-msgstr "The downloaded file is damaged, it was not installed"
-
-msgid "Yeni sürüm yerine konamadı"
-msgstr "Could not put the new version in place"
 
 msgid "İyi"
 msgstr "Good"
@@ -2546,18 +2519,6 @@ msgstr "{} pixels"
 msgid "Dil"
 msgstr "Language"
 
-msgid "Güncellemeler Microsoft Store'dan gelir."
-msgstr "Updates come from the Microsoft Store."
-
-msgid "Yeni sürüme yalnızca sen basınca bakılır, hiçbir bilgi gönderilmez."
-msgstr "New versions are only checked when you click. No information is sent."
-
-msgid "Güncelle"
-msgstr "Update"
-
-msgid "Denetle"
-msgstr "Check"
-
 msgid "Bara sürükle veya tıkla. Kaldırmak için bardan dışarı çek."
 msgstr "Drag to the bar or click. Pull it off the bar to remove it."
 
@@ -2645,9 +2606,6 @@ msgstr "timer"
 msgid "Alarm"
 msgstr "Alarm"
 
-msgid "Kuruldu, yeniden başlatılıyor"
-msgstr "Installed, restarting"
-
 msgid "Ekran görüntüsü"
 msgstr "Screenshot"
 
@@ -2705,11 +2663,11 @@ msgstr "Text that looks like a password is not saved to disk"
 msgid "Açılamadı"
 msgstr "Could not open"
 
-msgid "Solis'e hoş geldin"
-msgstr "Welcome to Solis"
+msgid "mWT'ye hoş geldin"
+msgstr "Welcome to mWT"
 
-msgid "Windows'un hangi işlerini Solis yapsın?"
-msgstr "What should Solis take over from Windows?"
+msgid "Windows'un hangi işlerini mWT yapsın?"
+msgstr "What should mWT take over from Windows?"
 
 msgid "Denerken Windows'un görev çubuğu ve tuşları olduğu gibi kalır. Hepsini sonra Düzenle > Davranış'tan değiştirebilirsin."
 msgstr "While you try it, the Windows taskbar and keys stay as they are. You can change all of this later in Edit > Behavior."
@@ -3065,11 +3023,11 @@ msgstr "Too many searches right now, try again a little later"
 msgid "Güneş arkadaş"
 msgstr "Sunny friend"
 
-msgid "Solis'in güneşi barda yaşar: zıplar, göz kırpar, müzikte dans eder, gece uyur. Tıklayınca coşar."
-msgstr "Solis’s sun lives on the bar: hops, winks, dances to music, sleeps at night. Click it for a burst of joy."
+msgid "mWT'nin güneşi barda yaşar: zıplar, göz kırpar, müzikte dans eder, gece uyur. Tıklayınca coşar."
+msgstr "mWT’s sun lives on the bar: hops, winks, dances to music, sleeps at night. Click it for a burst of joy."
 
-msgid "Ses tuşlarında Solis göstergesi"
-msgstr "Solis display for volume keys"
+msgid "Ses tuşlarında mWT göstergesi"
+msgstr "mWT display for volume keys"
 
 msgid "Windows'un ses kutusu çıkmaz, ses adada görünür"
 msgstr "No Windows volume box, the level shows in the island"

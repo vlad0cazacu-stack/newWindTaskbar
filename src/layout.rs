@@ -1,5 +1,5 @@
 //! Tahtanın yerleşimi: hangi widget hangi bölgede, hangi sırada. Win32 ve
-//! arayüz içermez. Dosyası `%USERPROFILE%\.solis\layout.toml`.
+//! arayüz içermez. Dosyası `%USERPROFILE%\.mwt\layout.toml`.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -109,7 +109,7 @@ fn drop_repeats<T: Copy + PartialEq>(items: &mut Vec<T>, seen: &mut Vec<T>) {
     });
 }
 
-/// Dosyadaki adın karşılığı; Solis'ten kaldırılmış ya da yanlış yazılmışsa yok.
+/// Dosyadaki adın karşılığı; mWT'den kaldırılmış ya da yanlış yazılmışsa yok.
 fn meaning<'de, T: Deserialize<'de>>(name: String) -> Option<T> {
     let from: StringDeserializer<serde::de::value::Error> = name.clone().into_deserializer();
     T::deserialize(from).inspect_err(|_| crate::log(&format!("yerleşimdeki \"{name}\" artık yok, atlandı"))).ok()

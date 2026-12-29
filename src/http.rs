@@ -51,9 +51,7 @@ fn try_get(host: &str, path: &str) -> std::result::Result<String, String> {
 pub struct Call<'a> {
     pub host: &'a str,
     pub path: &'a str,
-    /// Yeni sürümü indirmek gibi uzun süren işler.
-    pub patient: bool,
-    /// Yeni sürümün dosyası gibi uzun cevaplar.
+    /// Yapıştırılacak GIF gibi uzun cevaplar.
     pub large: bool,
 }
 
@@ -72,13 +70,13 @@ impl Call<'_> {
 fn request(call: &Call) -> Result<(u32, Vec<u8>)> {
     unsafe {
         let session = Handle::new(WinHttpOpen(
-            w!("Solis"),
+            w!("mWT"),
             WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
             PCWSTR::null(),
             PCWSTR::null(),
             0,
         ))?;
-        WinHttpSetTimeouts(session.0, 5000, 5000, 8000, if call.patient { 180_000 } else { 8000 })?;
+        WinHttpSetTimeouts(session.0, 5000, 5000, 8000, 8000)?;
         let connection = Handle::new(WinHttpConnect(session.0, &HSTRING::from(call.host), INTERNET_DEFAULT_HTTPS_PORT, 0))?;
         let request = Handle::new(WinHttpOpenRequest(
             connection.0,

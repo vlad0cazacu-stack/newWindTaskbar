@@ -1,4 +1,4 @@
-Solis is licensed under the GNU GPL v3.0 (see LICENSE). It includes the libraries below.
+mWT is a modified version of Solis (https://github.com/canraenn9/solis) and is licensed under the GNU GPL v3.0 (see LICENSE). It includes the libraries below.
 The Slint crates (slint, i-slint-*) are used under GPL-3.0-only.
 
 accesskit 0.25.2  |  MIT OR Apache-2.0  |  https://github.com/AccessKit/accesskit

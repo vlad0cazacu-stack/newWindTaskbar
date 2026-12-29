@@ -1,4 +1,4 @@
-# Solis. Kaynak dil Türkçedir.
+# mWT. Kaynak dil Türkçedir.
 msgid ""
 msgstr ""
 "Language: fa\n"
@@ -887,8 +887,8 @@ msgstr "ظاهر و رفتار"
 msgid "Görev Yöneticisi"
 msgstr "مدیر وظیفه"
 
-msgid "Solis'i kapat"
-msgstr "بستن Solis"
+msgid "mWT'yi kapat"
+msgstr "بستن mWT"
 
 msgid "Yeni pencere"
 msgstr "پنجره تازه"
@@ -1316,8 +1316,8 @@ msgstr "جای نوار"
 msgid "Windows görev çubuğunu gizle"
 msgstr "پنهان کردن نوار وظیفه ویندوز"
 
-msgid "Solis kapanınca kendiliğinden geri gelir"
-msgstr "با بسته شدن Solis برمی‌گردد"
+msgid "mWT kapanınca kendiliğinden geri gelir"
+msgstr "با بسته شدن mWT برمی‌گردد"
 
 msgid "Pencere ekranı kaplayınca gizlensin"
 msgstr "هنگام تمام‌صفحه بودن پنجره پنهان شود"
@@ -1331,8 +1331,8 @@ msgstr "کلید Win برنامه‌ها را باز کند"
 msgid "Kapalıyken Windows'un Başlat menüsü açılır"
 msgstr "اگر خاموش باشد، منوی شروع ویندوز باز می‌شود"
 
-msgid "Alt+Tab'ı Solis göstersin"
-msgstr "‏Solis پنجره Alt+Tab را نشان دهد"
+msgid "Alt+Tab'ı mWT göstersin"
+msgstr "‏mWT پنجره Alt+Tab را نشان دهد"
 
 msgid "Arama ve pencere kapatma düğmesiyle"
 msgstr "با جستجو و دکمه بستن"
@@ -1373,8 +1373,8 @@ msgstr "نوار روی همه نمایشگرها"
 msgid "Birden çok ekran bağlıyken her birinde"
 msgstr "روی هر کدام، وقتی چند تا وصل است"
 
-msgid "Win+V'yi Solis açsın"
-msgstr "‏Solis تاریخچه Win+V را باز کند"
+msgid "Win+V'yi mWT açsın"
+msgstr "‏mWT تاریخچه Win+V را باز کند"
 
 msgid "Kopyaladıkların bellekte durur, sabitlediklerin kalır"
 msgstr "رونوشت‌ها در حافظه می‌مانند، سنجاق‌شده‌ها حفظ می‌شوند"
@@ -1642,33 +1642,6 @@ msgstr "نه"
 
 msgid "Bir bardak ekle"
 msgstr "افزودن یک لیوان"
-
-msgid "Bakılıyor…"
-msgstr "در حال بررسی…"
-
-msgid "İndiriliyor…"
-msgstr "در حال دانلود…"
-
-msgid "{} hazır"
-msgstr "‏{} آماده است"
-
-msgid "En yeni sürümü kullanıyorsun"
-msgstr "تازه‌ترین نسخه را دارید"
-
-msgid "Yayınlanan sürüm okunamadı"
-msgstr "نسخه منتشرشده خوانده نشد"
-
-msgid "Henüz yayınlanmış bir sürüm yok"
-msgstr "هنوز نسخه‌ای منتشر نشده است"
-
-msgid "GitHub {} döndürdü"
-msgstr "‏GitHub پاسخ {} داد"
-
-msgid "İnen dosya bozuk, kurulmadı"
-msgstr "پرونده دانلودشده خراب است و نصب نشد"
-
-msgid "Yeni sürüm yerine konamadı"
-msgstr "نسخه تازه جایگزین نشد"
 
 msgid "İyi"
 msgstr "خوب"
@@ -2546,18 +2519,6 @@ msgstr "‏{} پیکسل"
 msgid "Dil"
 msgstr "زبان"
 
-msgid "Güncellemeler Microsoft Store'dan gelir."
-msgstr "به‌روزرسانی‌ها از Microsoft Store می‌آیند."
-
-msgid "Yeni sürüme yalnızca sen basınca bakılır, hiçbir bilgi gönderilmez."
-msgstr "نسخه تازه فقط با کلیک شما بررسی می‌شود. هیچ اطلاعاتی فرستاده نمی‌شود."
-
-msgid "Güncelle"
-msgstr "به‌روزرسانی"
-
-msgid "Denetle"
-msgstr "بررسی"
-
 msgid "Bara sürükle veya tıkla. Kaldırmak için bardan dışarı çek."
 msgstr "به نوار بکشید یا کلیک کنید. برای حذف، از نوار بیرون بکشید."
 
@@ -2645,9 +2606,6 @@ msgstr "زمان‌سنج"
 msgid "Alarm"
 msgstr "زنگ"
 
-msgid "Kuruldu, yeniden başlatılıyor"
-msgstr "نصب شد، در حال راه‌اندازی دوباره"
-
 msgid "Ekran görüntüsü"
 msgstr "نماگرفت"
 
@@ -2705,11 +2663,11 @@ msgstr "متنی که شبیه گذرواژه باشد روی دیسک ذخیر�
 msgid "Açılamadı"
 msgstr "باز نشد"
 
-msgid "Solis'e hoş geldin"
-msgstr "به Solis خوش آمدید"
+msgid "mWT'ye hoş geldin"
+msgstr "به mWT خوش آمدید"
 
-msgid "Windows'un hangi işlerini Solis yapsın?"
-msgstr "‏Solis کدام کارهای ویندوز را بر عهده بگیرد؟"
+msgid "Windows'un hangi işlerini mWT yapsın?"
+msgstr "‏mWT کدام کارهای ویندوز را بر عهده بگیرد؟"
 
 msgid "Denerken Windows'un görev çubuğu ve tuşları olduğu gibi kalır. Hepsini sonra Düzenle > Davranış'tan değiştirebilirsin."
 msgstr "هنگام امتحان، نوار وظیفه و کلیدهای ویندوز همان‌طور می‌مانند. همه را بعداً در ویرایش > رفتار می‌توانید تغییر دهید."
@@ -3065,11 +3023,11 @@ msgstr "اکنون جستجوها زیاد است، کمی بعد دوباره �
 msgid "Güneş arkadaş"
 msgstr "دوست خورشیدی"
 
-msgid "Solis'in güneşi barda yaşar: zıplar, göz kırpar, müzikte dans eder, gece uyur. Tıklayınca coşar."
-msgstr "خورشید Solis روی نوار زندگی می‌کند: می‌پرد، چشمک می‌زند، با موسیقی می‌رقصد و شب می‌خوابد. با کلیک ذوق می‌کند."
+msgid "mWT'nin güneşi barda yaşar: zıplar, göz kırpar, müzikte dans eder, gece uyur. Tıklayınca coşar."
+msgstr "خورشید mWT روی نوار زندگی می‌کند: می‌پرد، چشمک می‌زند، با موسیقی می‌رقصد و شب می‌خوابد. با کلیک ذوق می‌کند."
 
-msgid "Ses tuşlarında Solis göstergesi"
-msgstr "نشانگر Solis برای کلیدهای صدا"
+msgid "Ses tuşlarında mWT göstergesi"
+msgstr "نشانگر mWT برای کلیدهای صدا"
 
 msgid "Windows'un ses kutusu çıkmaz, ses adada görünür"
 msgstr "کادر صدای Windows نمی‌آید، میزان صدا در جزیره دیده می‌شود"

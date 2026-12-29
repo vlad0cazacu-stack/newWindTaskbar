@@ -1,5 +1,5 @@
 //! Bütün ekranları pencere açmadan, örnek verilerle dosyaya çizer. Tasarımı
-//! görmek için: `SOLIS_GALLERY=klasör cargo test gallery -- --ignored`
+//! görmek için: `MWT_GALLERY=klasör cargo test gallery -- --ignored`
 
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -90,7 +90,7 @@ fn shoot(name: &str, width: u32, height: u32, show: impl Fn()) {
             out.push((c as u32 + b * (255 - p.alpha as u32) / 255).min(255) as u8);
         }
     }
-    let folder = PathBuf::from(std::env::var("SOLIS_GALLERY").expect("SOLIS_GALLERY"));
+    let folder = PathBuf::from(std::env::var("MWT_GALLERY").expect("MWT_GALLERY"));
     std::fs::write(folder.join(format!("{name}.ppm")), out).unwrap();
 }
 
@@ -107,9 +107,9 @@ fn line(glyph: &str, title: &str, detail: &str, value: &str, share: f32) -> Line
     Line { glyph: glyph.into(), title: title.into(), detail: detail.into(), value: value.into(), share, ..Default::default() }
 }
 
-/// `SOLIS_TEMA=paper` gibi bir ortam değişkeniyle başka bir tema denenir.
+/// `MWT_TEMA=paper` gibi bir ortam değişkeniyle başka bir tema denenir.
 fn tint(theme: Theme<'_>) {
-    let text = std::env::var("SOLIS_TEMA").map(|t| format!("theme = \"{t}\"")).unwrap_or_default();
+    let text = std::env::var("MWT_TEMA").map(|t| format!("theme = \"{t}\"")).unwrap_or_default();
     let config = Config { height: 40, ..Config::parse(&text).unwrap() };
     if config.theme.is_glass() {
         // Arkada renkli bir masaüstü ve beyaz bir pencere varmış gibi.
@@ -449,7 +449,7 @@ fn gallery() {
     slint::platform::set_platform(Box::new(Paper)).unwrap();
     let _ = unsafe { windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_APARTMENTTHREADED) };
     let _first = Bar::new().unwrap();
-    let wanted = std::env::var("SOLIS_DIL").unwrap_or("turkish".into());
+    let wanted = std::env::var("MWT_DIL").unwrap_or("turkish".into());
     lang::start(config::Language::ALL.iter().copied().find(|l| l.id() == wanted).unwrap());
 
     let mut boards: Vec<(String, Vec<(Kind, f32)>)> =
@@ -1021,7 +1021,7 @@ fn gallery() {
     clips.set_full(900.0);
     small!(clips, "kucuk-kopya", 420, 440);
     let _ = unsafe { windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_APARTMENTTHREADED) };
-    let book = crate::emoji::Book::new(&std::env::temp_dir().join("solis-emoji-yok"));
+    let book = crate::emoji::Book::new(&std::env::temp_dir().join("mwt-emoji-yok"));
     clips.set_groups(list(crate::emoji::GROUPS.iter().map(|g| (*g).into()).collect()));
     let grid = |columns: usize, height: f32, items: Vec<(String, Image)>| {
         list(items.into_iter().enumerate().map(|(i, (text, picture))| PickItem { x: (i % columns) as f32 * 388.0 / columns as f32, y: (i / columns) as f32 * height, width: 388.0 / columns as f32, height, picture, name: text.into() }).collect())

@@ -1,4 +1,4 @@
-//! Microsoft Store'dan kurulan Solis. Orada kayıt defterine ve AppData'ya
+//! Microsoft Store'dan kurulan mWT. Orada kayıt defterine ve AppData'ya
 //! yazılanlar yalnızca pakete görünür, programı da Store günceller; bu yüzden
 //! birkaç iş başka yoldan yapılır.
 
@@ -10,7 +10,7 @@ use windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName;
 use windows::core::{HSTRING, Result};
 
 /// `store/AppxManifest.xml` içindeki adla aynı.
-const TASK: &str = "SolisStartup";
+const TASK: &str = "mWTStartup";
 
 /// Bu kopya Store paketinin içinden mi çalışıyor?
 pub fn on() -> bool {
@@ -44,6 +44,6 @@ mod tests {
     fn the_manifest_names_the_same_task_and_program() {
         let manifest = include_str!("../store/AppxManifest.xml");
         assert!(manifest.contains(&format!("TaskId=\"{TASK}\"")));
-        assert_eq!(manifest.matches("Executable=\"solis.exe\"").count(), 2);
+        assert_eq!(manifest.matches("Executable=\"mwt.exe\"").count(), 2);
     }
 }

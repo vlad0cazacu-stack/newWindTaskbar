@@ -867,7 +867,7 @@ mod tests {
 
     #[test]
     fn each_arrangement_keeps_its_own_file() {
-        let dir = std::env::temp_dir().join(format!("solis-duzen-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mwt-duzen-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let mine = Layout { left: vec![Kind::Todo], ..Layout::default() };
         write(&dir, &mine);

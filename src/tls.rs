@@ -91,7 +91,7 @@ unsafe fn der(context: *const CERT_CONTEXT) -> Vec<u8> {
 /// On yıl geçerli, kendi imzaladığı sertifika.
 unsafe fn sign(name: &str, key: NCRYPT_KEY_HANDLE) -> windows::core::Result<*mut CERT_CONTEXT> {
     unsafe {
-        let subject = HSTRING::from(format!("CN={name}, OU=Solis, O=Solis"));
+        let subject = HSTRING::from(format!("CN={name}, OU=mWT, O=mWT"));
         let mut size = 0;
         CertStrToNameW(X509_ASN_ENCODING, &subject, CERT_X500_NAME_STR, None, None, &mut size, None)?;
         let mut encoded = vec![0u8; size as usize];
@@ -420,7 +420,7 @@ mod tests {
     #[test]
     fn two_sides_talk_and_know_each_other() {
         // Sınama anahtarı işi bitince depodan silinir.
-        let name = format!("Solis deneme {}", std::process::id());
+        let name = format!("mWT deneme {}", std::process::id());
         let identity = Arc::new(Identity::new("deneme", &name, None).unwrap());
         let again = Identity::new("deneme", &name, Some(&identity.der())).unwrap();
         assert_eq!(again.der(), identity.der());

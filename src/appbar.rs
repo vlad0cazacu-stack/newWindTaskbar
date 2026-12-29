@@ -549,7 +549,7 @@ unsafe extern "system" fn subclass(
             bar.set_pointer(false);
             next()
         }
-        // Klavye Solis'in bir penceresindeyken Windows, tıklanan barı yine de öne
+        // Klavye mWT'nin bir penceresindeyken Windows, tıklanan barı yine de öne
         // alıyor: menü kapanıyor, okun tıklaması da onu yeniden açıyordu.
         WM_MOUSEACTIVATE => LRESULT(MA_NOACTIVATE as isize),
         WM_LBUTTONDOWN => {

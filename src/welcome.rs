@@ -1,4 +1,4 @@
-//! İlk açılış. Solis, Windows'un tuşlarını ve görev çubuğunu sormadan devralmaz.
+//! İlk açılış. mWT, Windows'un tuşlarını ve görev çubuğunu sormadan devralmaz.
 
 use std::error::Error;
 use std::rc::Rc;

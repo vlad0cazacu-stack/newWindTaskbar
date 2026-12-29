@@ -1,4 +1,4 @@
-//! Solis'in kendi logoları: widget'ların renkli karoları içindeki çizimler.
+//! mWT'nin kendi logoları: widget'ların renkli karoları içindeki çizimler.
 
 use std::cell::RefCell;
 use std::collections::HashMap;

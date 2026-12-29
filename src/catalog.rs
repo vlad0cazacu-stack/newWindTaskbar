@@ -390,7 +390,7 @@ mod tests {
             let same_job = !link.arguments.is_empty() || targets.contains(&link.path.to_lowercase());
             assert!(!link.is_program() || listed.contains(&crate::matching::fold(&link.name)) || same_job, "aramada yok: {path}");
         }
-        if std::env::var_os("SOLIS_LISTE").is_some() {
+        if std::env::var_os("MWT_LISTE").is_some() {
             all.iter().for_each(|p| println!("{} | {}", p.name, p.id));
         }
     }

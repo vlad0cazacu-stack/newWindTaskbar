@@ -16,8 +16,8 @@ use crate::lang::{self, tr};
 use crate::vault;
 
 const HOST: &str = "api.klipy.com";
-/// Solis'in KLIPY'deki kaydı. Kodda durmaz, derleyen ortamdan gelir.
-const KEY: Option<&str> = option_env!("SOLIS_GIF_KEY");
+/// mWT'nin KLIPY'deki kaydı. Kodda durmaz, derleyen ortamdan gelir.
+const KEY: Option<&str> = option_env!("MWT_GIF_KEY");
 /// Oynatılan önizlemenin en çok bu kadar karesi açılır.
 const FRAMES: usize = 60;
 
@@ -31,7 +31,7 @@ pub struct Gif {
     pub name: String,
 }
 
-/// Anahtarsız derlenmiş Solis'te GIF bölümü görünmez. Eski sürümde kendi
+/// Anahtarsız derlenmiş mWT'de GIF bölümü görünmez. Eski sürümde kendi
 /// anahtarını eklemiş olanınki çalışmaya devam eder.
 pub fn key() -> Option<String> {
     KEY.map(str::trim).filter(|key| !key.is_empty()).map(str::to_owned).or_else(|| vault::read("gif"))
@@ -115,7 +115,7 @@ pub fn frames(bytes: &[u8], most: usize) -> Vec<(SharedPixelBuffer<Rgba8Pixel>, 
 
 /// Yapıştırılacak dosya. Uygulama onu okumadan silinmesin diye son birkaçı durur.
 pub fn keep(bytes: &[u8]) -> std::io::Result<PathBuf> {
-    let dir = std::env::temp_dir().join("Solis GIF");
+    let dir = std::env::temp_dir().join("mWT GIF");
     std::fs::create_dir_all(&dir)?;
     let mut old: Vec<_> = std::fs::read_dir(&dir)?.flatten().filter(|f| f.path().extension().is_some_and(|e| e == "gif")).collect();
     old.sort_by_key(|f| std::cmp::Reverse(f.metadata().and_then(|m| m.modified()).ok()));
@@ -123,7 +123,7 @@ pub fn keep(bytes: &[u8]) -> std::io::Result<PathBuf> {
         let _ = std::fs::remove_file(file.path());
     }
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |t| t.as_millis());
-    let path = dir.join(format!("solis-{now}.gif"));
+    let path = dir.join(format!("mwt-{now}.gif"));
     std::fs::write(&path, bytes)?;
     Ok(path)
 }

@@ -90,6 +90,7 @@ mod quick;
 mod reader;
 mod recent;
 mod registry;
+mod restart;
 mod scenes;
 mod screen;
 mod search;
@@ -110,7 +111,6 @@ mod trayhost;
 mod tuck;
 mod twins;
 mod uninstall;
-mod update;
 mod usage;
 mod watch;
 mod weather;
@@ -212,7 +212,6 @@ struct App {
     preview: PreviewBox,
     clips: ClipsBox,
     capture: CaptureBox,
-    updater: update::Updater,
     /// Son işlenen kopyanın sırası.
     last_copy: Cell<u32>,
     lens: LensBox,
@@ -271,21 +270,21 @@ fn with_app<T>(action: impl FnOnce(&App) -> T) -> Option<T> {
     APP.with(|cell| cell.get().map(action))
 }
 
-/// `%USERPROFILE%\.solis\solis.log` dosyasına bir satır ekler.
+/// `%USERPROFILE%\.mwt\mwt.log` dosyasına bir satır ekler.
 pub fn log(message: &str) {
     // Denemeler kullanıcının günlüğüne yazmaz.
     if cfg!(test) {
         return;
     }
     let Ok(dir) = config::dir() else { return };
-    if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("solis.log")) {
+    if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("mwt.log")) {
         let _ = writeln!(file, "{message}");
     }
 }
 
 /// Günlük büyüdüyse eskisi kenara alınır, bir öncekinin yerine geçer.
 fn trim_log() {
-    let Ok(path) = config::dir().map(|dir| dir.join("solis.log")) else { return };
+    let Ok(path) = config::dir().map(|dir| dir.join("mwt.log")) else { return };
     if path.metadata().is_ok_and(|m| m.len() > 1 << 20) {
         let _ = std::fs::rename(&path, path.with_extension("eski.log"));
     }
@@ -304,11 +303,11 @@ fn run() -> Result<(), Box<dyn Error>> {
         return Ok(());
     }
 
-    update::wait_for_old();
+    restart::wait_for_old();
 
     // Tek kopya. Tutamak kapatılmaz, süreç bitince Windows bırakır.
     // Deneme kopyası, kullanılan barla yan yana çalışabilsin.
-    let name = if autostart::testing() { w!("Local\\SolisBarTest") } else { w!("Local\\SolisBar") };
+    let name = if autostart::testing() { w!("Local\\mWTBarTest") } else { w!("Local\\mWTBar") };
     let _instance = unsafe { CreateMutexW(None, false, name)? };
     if unsafe { GetLastError() } == ERROR_ALREADY_EXISTS {
         return Ok(());
@@ -445,7 +444,6 @@ async fn setup(dir: PathBuf) -> Result<(), Box<dyn Error>> {
         preview,
         clips,
         capture,
-        updater: update::Updater::default(),
         last_copy: Cell::default(),
         lens,
         profiles: Profiles::new(&dir),
@@ -644,7 +642,7 @@ impl App {
             }
             self.update_colors();
             if lang::differs(config.language) {
-                update::restart();
+                restart::restart();
             }
         }
         self.board.reload();

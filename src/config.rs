@@ -1,4 +1,4 @@
-//! Kullanıcı ayarları: `%USERPROFILE%\.solis\config.toml`.
+//! Kullanıcı ayarları: `%USERPROFILE%\.mwt\config.toml`.
 //!
 //! AppData yerine kullanıcı klasörü: paketlenmiş (MSIX) bir uygulamadan
 //! başlatılınca AppData sanallaşıyor ve ortaya iki ayrı ayar dosyası çıkıyor.
@@ -207,11 +207,11 @@ pub struct Config {
     pub start_with_windows: bool,
     /// Bar bağlı bütün ekranlarda dursun.
     pub every_screen: bool,
-    /// Win+V'yi Solis'in kopyalama geçmişi açsın.
+    /// Win+V'yi mWT'nin kopyalama geçmişi açsın.
     pub replace_clipboard: bool,
     /// Alınan ekran görüntüsü adanın yanında belirsin.
     pub show_captures: bool,
-    /// Klavyenin ses tuşlarında Windows'un kutusu yerine Solis'inki belirsin.
+    /// Klavyenin ses tuşlarında Windows'un kutusu yerine mWT'ninki belirsin.
     pub replace_volume: bool,
     /// Gelen bildirim adada bir an görünsün.
     pub show_news: bool,
@@ -287,7 +287,7 @@ impl Config {
     pub fn to_toml(self) -> String {
         let (edge, align) = (self.edge.id(), self.align.id());
         format!(
-            "# Solis ayarları. Kaydettiğin anda uygulanır.\n\n\
+            "# mWT ayarları. Kaydettiğin anda uygulanır.\n\n\
              # Barın yeri: bottom (alt), top (üst), left (sol) veya right (sağ)\n\
              edge = \"{edge}\"\n\n\
              # Ortadaki widget'ların yeri: left (Windows 10'daki gibi en solda), center (ortada)\n\
@@ -295,11 +295,11 @@ impl Config {
              align = \"{align}\"\n\n\
              # Barın kalınlığı, {MIN_HEIGHT} ile {MAX_HEIGHT} arası. Solda ve sağda en az {UPRIGHT} olur\n\
              height = {}\n\n\
-             # Solis açıkken Windows'un görev çubuğu gizlensin mi: true (evet) veya false (hayır)\n\
+             # mWT açıkken Windows'un görev çubuğu gizlensin mi: true (evet) veya false (hayır)\n\
              hide_windows_taskbar = {}\n\n\
-             # Win tuşu Başlat yerine Solis aramasını açsın mı\n\
+             # Win tuşu Başlat yerine mWT aramasını açsın mı\n\
              replace_start = {}\n\n\
-             # Alt+Tab yerine Solis'in pencere ekranı açılsın mı\n\
+             # Alt+Tab yerine mWT'nin pencere ekranı açılsın mı\n\
              replace_alt_tab = {}\n\n\
              # Zamanlayıcı bitince ses çalsın mı\n\
              timer_sound = {}\n\n\
@@ -328,16 +328,16 @@ impl Config {
              # İşlemci, bellek gibi göstergeler sürekli yenilensin mi. Kapalıyken fare barın\n\
              # üstündeyken canlıdır, diğer zamanlarda dakikada bir yenilenir\n\
              live_gauges = {}\n\n\
-             # Bilgisayar açılınca Solis de açılsın mı\n\
+             # Bilgisayar açılınca mWT de açılsın mı\n\
              start_with_windows = {}\n\n\
              # Bar bağlı bütün ekranlarda dursun mu\n\
              every_screen = {}\n\n\
-             # Win+V Solis'in resimli kopyalama geçmişini açsın mı. Geçmiş yalnızca bellekte\n\
-             # durur; sabitlediklerin şifrelenip .solis\\sabitler klasörüne yazılır\n\
+             # Win+V mWT'nin resimli kopyalama geçmişini açsın mı. Geçmiş yalnızca bellekte\n\
+             # durur; sabitlediklerin şifrelenip .mwt\\sabitler klasörüne yazılır\n\
              replace_clipboard = {}\n\n\
              # Ekran görüntüsü alınca adanın yanında belirsin mi\n\
              show_captures = {}\n\n\
-             # Klavyenin ses tuşlarında Windows'un kutusu yerine Solis'in göstergesi çıksın mı\n\
+             # Klavyenin ses tuşlarında Windows'un kutusu yerine mWT'nin göstergesi çıksın mı\n\
              replace_volume = {}\n\n\
              # Gelen bildirim dinamik adada bir an görünsün mü\n\
              show_news = {}\n\n\
@@ -378,7 +378,7 @@ impl Config {
             self.calm,
             names(Language::ALL, Language::id),
             self.language.id(),
-            if self.trial { "\n# \"Önce dene\" seçildi; Solis açılınca yeniden sorar\ntrial = true\n" } else { "" }
+            if self.trial { "\n# \"Önce dene\" seçildi; mWT açılınca yeniden sorar\ntrial = true\n" } else { "" }
         )
     }
 
@@ -502,7 +502,7 @@ pub fn bring_old_files(from: &Path, to: &Path) -> io::Result<()> {
 
 pub fn dir() -> io::Result<PathBuf> {
     let home = std::env::home_dir().ok_or_else(|| io::Error::other("kullanıcı klasörü bulunamadı"))?;
-    let dir = home.join(".solis");
+    let dir = home.join(".mwt");
     fs::create_dir_all(&dir)?;
     Ok(dir)
 }
@@ -513,7 +513,7 @@ mod tests {
 
     #[test]
     fn old_files_are_copied_once() {
-        let root = std::env::temp_dir().join(format!("solis-tasima-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("mwt-tasima-{}", std::process::id()));
         let (from, to) = (root.join("a"), root.join("b"));
         fs::create_dir_all(from.join("bin")).unwrap();
         fs::create_dir_all(&to).unwrap();
@@ -542,7 +542,7 @@ mod tests {
 
     #[test]
     fn a_file_being_rewritten_is_not_the_default() {
-        let path = std::env::temp_dir().join(format!("solis-ayar-{}.toml", std::process::id()));
+        let path = std::env::temp_dir().join(format!("mwt-ayar-{}.toml", std::process::id()));
         write(&path, "height = 60").unwrap();
         assert_eq!(Config::load(&path).unwrap().height, 60);
         write(&path, "").unwrap();

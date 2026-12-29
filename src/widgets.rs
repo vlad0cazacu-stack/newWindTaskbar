@@ -247,7 +247,7 @@ kinds! {
     Dice Tile 9 15 () "\u{F158}" "Zar" "Tıklayınca zar atar.";
     Coin Tile 9 80 () "\u{E8C7}" "Yazı tura" "Tıklayınca para atar.";
     Decide Tile 9 320 () "\u{E897}" "Karar ver" "Kararsızsan tıkla: evet mi, hayır mı?";
-    #[serde(alias = "fox")] Sunny Sunny 9 40 () "\u{E706}" "Güneş arkadaş" "Solis'in güneşi barda yaşar: zıplar, göz kırpar, müzikte dans eder, gece uyur. Tıklayınca coşar.";
+    #[serde(alias = "fox")] Sunny Sunny 9 40 () "\u{E706}" "Güneş arkadaş" "mWT'nin güneşi barda yaşar: zıplar, göz kırpar, müzikte dans eder, gece uyur. Tıklayınca coşar.";
 
     Profiles Tile 9 285 (Profiles) "\u{E748}" "Profiller" "İş, oyun, okul: her birine ayrı bar. Tekerlekle geç, tıkla listeyi aç.";
     Limits Ring 9 25 (Limits) "\u{EC4A}" "Yapay zekâ limitleri" "Claude Code, Codex ve Antigravity limitlerinin ne kadarı doldu. Tekerlekle programı seç, tıkla hepsini gör.";

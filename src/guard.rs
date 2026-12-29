@@ -14,10 +14,10 @@ use windows::core::{PCWSTR, w};
 /// Bekçi yaşadığı sürece bu kilidi tutar. Tek olduğu için yeni bekçi,
 /// eskisi geri yüklemeyi bitirmeden hazır olamaz.
 fn alive_name() -> PCWSTR {
-    if crate::autostart::testing() { w!("Local\\SolisGuardTest") } else { w!("Local\\SolisGuard") }
+    if crate::autostart::testing() { w!("Local\\mWTGuardTest") } else { w!("Local\\mWTGuard") }
 }
 fn ready_name() -> PCWSTR {
-    if crate::autostart::testing() { w!("Local\\SolisGuardReadyTest") } else { w!("Local\\SolisGuardReady") }
+    if crate::autostart::testing() { w!("Local\\mWTGuardReadyTest") } else { w!("Local\\mWTGuardReady") }
 }
 /// Oturum açılırken disk çok meşgul olabilir.
 const PATIENCE: Duration = Duration::from_secs(60);

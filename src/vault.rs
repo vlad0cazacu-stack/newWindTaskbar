@@ -1,5 +1,5 @@
 //! Kullanıcının kendi anahtarları ve parolaları: Windows Kimlik Bilgisi
-//! Yöneticisi'nde durur, Solis'in dosyalarına hiç yazılmaz.
+//! Yöneticisi'nde durur, mWT'nin dosyalarına hiç yazılmaz.
 
 use windows::Win32::Security::Credentials::*;
 use windows::core::{HSTRING, PWSTR, Result};
@@ -8,7 +8,7 @@ use crate::autostart;
 
 fn target(name: &str) -> HSTRING {
     // Deneme kopyası gerçek anahtarlara dokunmasın.
-    HSTRING::from(format!("{}/{name}", if autostart::testing() { "Solis deneme" } else { "Solis" }))
+    HSTRING::from(format!("{}/{name}", if autostart::testing() { "mWT deneme" } else { "mWT" }))
 }
 
 pub fn read(name: &str) -> Option<String> {

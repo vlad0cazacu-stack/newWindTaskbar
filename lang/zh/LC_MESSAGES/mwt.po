@@ -1,4 +1,4 @@
-# Solis. Kaynak dil Türkçedir.
+# mWT. Kaynak dil Türkçedir.
 msgid ""
 msgstr ""
 "Language: zh\n"
@@ -887,8 +887,8 @@ msgstr "外观和行为"
 msgid "Görev Yöneticisi"
 msgstr "任务管理器"
 
-msgid "Solis'i kapat"
-msgstr "退出 Solis"
+msgid "mWT'yi kapat"
+msgstr "退出 mWT"
 
 msgid "Yeni pencere"
 msgstr "新建窗口"
@@ -1316,8 +1316,8 @@ msgstr "任务栏位置"
 msgid "Windows görev çubuğunu gizle"
 msgstr "隐藏 Windows 任务栏"
 
-msgid "Solis kapanınca kendiliğinden geri gelir"
-msgstr "Solis 关闭后会自动恢复"
+msgid "mWT kapanınca kendiliğinden geri gelir"
+msgstr "mWT 关闭后会自动恢复"
 
 msgid "Pencere ekranı kaplayınca gizlensin"
 msgstr "窗口最大化时隐藏"
@@ -1331,8 +1331,8 @@ msgstr "Win 键打开应用"
 msgid "Kapalıyken Windows'un Başlat menüsü açılır"
 msgstr "关闭时打开 Windows 开始菜单"
 
-msgid "Alt+Tab'ı Solis göstersin"
-msgstr "由 Solis 显示 Alt+Tab"
+msgid "Alt+Tab'ı mWT göstersin"
+msgstr "由 mWT 显示 Alt+Tab"
 
 msgid "Arama ve pencere kapatma düğmesiyle"
 msgstr "带搜索和关闭按钮"
@@ -1373,8 +1373,8 @@ msgstr "在所有显示器上显示"
 msgid "Birden çok ekran bağlıyken her birinde"
 msgstr "连接多个显示器时每个都显示"
 
-msgid "Win+V'yi Solis açsın"
-msgstr "由 Solis 打开 Win+V"
+msgid "Win+V'yi mWT açsın"
+msgstr "由 mWT 打开 Win+V"
 
 msgid "Kopyaladıkların bellekte durur, sabitlediklerin kalır"
 msgstr "复制内容只在内存中，固定的会保留"
@@ -1642,33 +1642,6 @@ msgstr "否"
 
 msgid "Bir bardak ekle"
 msgstr "添加一杯"
-
-msgid "Bakılıyor…"
-msgstr "正在检查…"
-
-msgid "İndiriliyor…"
-msgstr "正在下载…"
-
-msgid "{} hazır"
-msgstr "{} 已就绪"
-
-msgid "En yeni sürümü kullanıyorsun"
-msgstr "已是最新版本"
-
-msgid "Yayınlanan sürüm okunamadı"
-msgstr "无法读取已发布的版本"
-
-msgid "Henüz yayınlanmış bir sürüm yok"
-msgstr "尚未发布任何版本"
-
-msgid "GitHub {} döndürdü"
-msgstr "GitHub 返回了 {}"
-
-msgid "İnen dosya bozuk, kurulmadı"
-msgstr "下载的文件已损坏，未安装"
-
-msgid "Yeni sürüm yerine konamadı"
-msgstr "无法安装新版本"
 
 msgid "İyi"
 msgstr "优"
@@ -2546,18 +2519,6 @@ msgstr "{} 像素"
 msgid "Dil"
 msgstr "语言"
 
-msgid "Güncellemeler Microsoft Store'dan gelir."
-msgstr "更新来自 Microsoft Store。"
-
-msgid "Yeni sürüme yalnızca sen basınca bakılır, hiçbir bilgi gönderilmez."
-msgstr "仅在你点击时检查新版本，不发送任何信息。"
-
-msgid "Güncelle"
-msgstr "更新"
-
-msgid "Denetle"
-msgstr "检查"
-
 msgid "Bara sürükle veya tıkla. Kaldırmak için bardan dışarı çek."
 msgstr "拖到任务栏或点击添加。拖离任务栏即可移除。"
 
@@ -2645,9 +2606,6 @@ msgstr "计时器"
 msgid "Alarm"
 msgstr "闹钟"
 
-msgid "Kuruldu, yeniden başlatılıyor"
-msgstr "已安装，正在重启"
-
 msgid "Ekran görüntüsü"
 msgstr "屏幕截图"
 
@@ -2705,11 +2663,11 @@ msgstr "类似密码的文字不会保存到磁盘"
 msgid "Açılamadı"
 msgstr "无法打开"
 
-msgid "Solis'e hoş geldin"
-msgstr "欢迎使用 Solis"
+msgid "mWT'ye hoş geldin"
+msgstr "欢迎使用 mWT"
 
-msgid "Windows'un hangi işlerini Solis yapsın?"
-msgstr "要让 Solis 接管 Windows 的哪些功能？"
+msgid "Windows'un hangi işlerini mWT yapsın?"
+msgstr "要让 mWT 接管 Windows 的哪些功能？"
 
 msgid "Denerken Windows'un görev çubuğu ve tuşları olduğu gibi kalır. Hepsini sonra Düzenle > Davranış'tan değiştirebilirsin."
 msgstr "试用期间，Windows 任务栏和按键保持不变。以后都可以在“编辑 > 行为”中更改。"
@@ -3065,11 +3023,11 @@ msgstr "当前搜索过多，请稍后再试"
 msgid "Güneş arkadaş"
 msgstr "太阳伙伴"
 
-msgid "Solis'in güneşi barda yaşar: zıplar, göz kırpar, müzikte dans eder, gece uyur. Tıklayınca coşar."
-msgstr "Solis 的太阳住在任务栏上：会蹦跳、眨眼、随音乐跳舞、夜里睡觉。点一下就欢呼。"
+msgid "mWT'nin güneşi barda yaşar: zıplar, göz kırpar, müzikte dans eder, gece uyur. Tıklayınca coşar."
+msgstr "mWT 的太阳住在任务栏上：会蹦跳、眨眼、随音乐跳舞、夜里睡觉。点一下就欢呼。"
 
-msgid "Ses tuşlarında Solis göstergesi"
-msgstr "音量键使用 Solis 指示器"
+msgid "Ses tuşlarında mWT göstergesi"
+msgstr "音量键使用 mWT 指示器"
 
 msgid "Windows'un ses kutusu çıkmaz, ses adada görünür"
 msgstr "不再弹出 Windows 音量框，音量显示在灵动岛"

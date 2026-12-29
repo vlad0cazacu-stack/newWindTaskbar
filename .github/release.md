@@ -1,12 +1,13 @@
-**English:** Download `solis.exe` and run it. Windows may show a SmartScreen warning because the file is not code-signed yet: choose *More info > Run anyway*.
+**English:** Download `mwt.exe` and run it. Windows may show a SmartScreen warning because the file is not code-signed yet: choose *More info > Run anyway*.
 
-**Türkçe:** `solis.exe` dosyasını indirip çalıştır. Dosya henüz imzalı olmadığı için Windows SmartScreen uyarısı gösterebilir: *Ek bilgi > Yine de çalıştır*.
+**Türkçe:** `mwt.exe` dosyasını indirip çalıştır. Dosya henüz imzalı olmadığı için Windows SmartScreen uyarısı gösterebilir: *Ek bilgi > Yine de çalıştır*.
 
 ### New in 1.3.0
 
-- **AI limits:** a new widget shows how much of your Claude Code, Codex and Antigravity limits is used and when they reset. It asks the programs already on your PC: no key, no permission windows, and Solis never reads your sign-in. Add it from *Edit the bar > Tools*
+- **mWT** is a modified version of [Solis](https://github.com/canraenn9/solis) 1.3.0. The in-app updater is removed
+- **AI limits:** a new widget shows how much of your Claude Code, Codex and Antigravity limits is used and when they reset. It asks the programs already on your PC: no key, no permission windows, and mWT never reads your sign-in. Add it from *Edit the bar > Tools*
 - **Energy saver** button for the quick panel, turned on and off with one click like in Windows
-- **Calm mode** in *Behavior*: the sun, the lights and the music bars stay still, and Solis uses far less CPU. It is off by default. While energy saver is on, this happens on its own
+- **Calm mode** in *Behavior*: the sun, the lights and the music bars stay still, and mWT uses far less CPU. It is off by default. While energy saver is on, this happens on its own
 - **Quicker feel:** panels, menus and icons move about 30% faster
 - Turn the mouse wheel over the dynamic island to change the volume of your PC, also while music plays
 - With several screens, each bar now hides only when a window fills its own screen
@@ -19,7 +20,7 @@
 - **32 themes,** seven of them in two colors
 - **The dynamic island does more:** the cover of your music spins like a record and the island takes on a dark shade of the album's color. The stopwatch and alarms show up there, and you can dismiss a ringing alarm from it. The previous and next buttons have small animations
 - **New widget logos:** the widgets have their own drawn logos instead of simple symbols
-- **Korean:** Solis now speaks 11 languages
+- **Korean:** mWT now speaks 11 languages
 - **Lights instead of snow:** the New Year effect is now a string of glowing lights. Turn it on in *Behavior*
 - Drag apps out of folders, and put them right next to Start and Files
 - The quick panel has two clear tabs, and its shortcut buttons have names
@@ -42,8 +43,8 @@
 - Turn the mouse wheel over an open app to change only that app's volume
 - New Alt+Tab, with the chosen window large in front
 - File Explorer, Settings, folders and the Recycle Bin use their original Windows icons
-- The little fox left. The smiling sun of Solis lives on the bar now: it hops, winks, dances to music and sleeps at night. Add it from *Edit the bar > Tools*
-- Solis now closes the empty gap that could stay between the bar and the windows
+- The little fox left. The smiling sun of mWT lives on the bar now: it hops, winks, dances to music and sleeps at night. Add it from *Edit the bar > Tools*
+- mWT now closes the empty gap that could stay between the bar and the windows
 
 ### New in 1.0.8
 
@@ -58,7 +59,7 @@
 - Moving the mouse no longer steals your selection in Alt+Tab
 - App icons that Windows could not give at first now come back on their own, also after an app updates itself
 - Smoother edges on rounded corners
-- Fixed the empty gap that could stay at the screen edge after moving the bar or restarting Solis
+- Fixed the empty gap that could stay at the screen edge after moving the bar or restarting mWT
 
 ### New in 1.0.7
 
@@ -68,7 +69,7 @@
 
 ### New in 1.0.6
 
-- **Try it first:** a new button on the welcome screen opens Solis next to the Windows taskbar without taking over any keys
+- **Try it first:** a new button on the welcome screen opens mWT next to the Windows taskbar without taking over any keys
 - On a new install, the apps pinned to your Windows taskbar are already on the bar
 - Calmer card colors in the panel, and no empty gap in the quick panel
 

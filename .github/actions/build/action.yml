@@ -1,10 +1,10 @@
-# Yayın da Store paketi de solis.exe'yi buradan derler.
-name: Solis'i derle
-description: w64devkit ve Rust'ı kurar, target/release/solis.exe'yi derler
+# Yayın da Store paketi de mwt.exe'yi buradan derler.
+name: mWT'yi derle
+description: w64devkit ve Rust'ı kurar, target/release/mwt.exe'yi derler
 runs:
   using: composite
   steps:
-    # Solis'in denendiği araçların aynısı. GitHub'ın kendi MinGW'si ve Rust'ı zamanla değişiyor.
+    # mWT'nin denendiği araçların aynısı. GitHub'ın kendi MinGW'si ve Rust'ı zamanla değişiyor.
     - name: Derleme araçlarını kur
       shell: bash
       run: |

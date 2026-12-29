@@ -1,5 +1,5 @@
 //! Kopyalama geçmişinde sabitlenenler: bilgisayar kapanıp açılınca da kalırlar.
-//! Her biri `.solis\sabitler` içinde ayrı bir dosyadır ve Windows'un hesaba bağlı
+//! Her biri `.mwt\sabitler` içinde ayrı bir dosyadır ve Windows'un hesaba bağlı
 //! şifrelemesiyle yazılır; başka bir hesapta ya da bilgisayarda açılmaz.
 
 use std::fs;
@@ -107,7 +107,7 @@ mod tests {
 
     #[test]
     fn pins_come_back_but_cannot_be_read_from_the_file() {
-        let dir = std::env::temp_dir().join(format!("solis-sabit-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mwt-sabit-{}", std::process::id()));
         let shot = Shot::of(&[7, 8, 9, 0].repeat(4), 2, 2).unwrap();
         let print = shot.print;
         save(&dir, 1, &Copied::Text("çok\r\nözel yazı ".into())).unwrap();

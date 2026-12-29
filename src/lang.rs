@@ -1,5 +1,5 @@
 //! Arayüzün dili. Kaynaktaki yazılar Türkçedir; öteki diller, Slint'in de
-//! kullandığı `lang/<kod>/LC_MESSAGES/solis.po` dosyalarında durur.
+//! kullandığı `lang/<kod>/LC_MESSAGES/mwt.po` dosyalarında durur.
 
 use std::collections::HashMap;
 use std::fmt::{Display, Write};
@@ -20,7 +20,7 @@ static CURRENT: OnceLock<Language> = OnceLock::new();
 macro_rules! tongues {
     ($($language:ident $code:literal $locale:literal;)*) => {
         const TONGUES: &[(Language, &str, &str, &str)] =
-            &[$((Language::$language, $code, $locale, include_str!(concat!("../lang/", $code, "/LC_MESSAGES/solis.po"))),)*];
+            &[$((Language::$language, $code, $locale, include_str!(concat!("../lang/", $code, "/LC_MESSAGES/mwt.po"))),)*];
     };
 }
 

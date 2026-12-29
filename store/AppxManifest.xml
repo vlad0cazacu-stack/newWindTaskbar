@@ -27,15 +27,15 @@
     <Resource Language="zh-Hans" />
   </Resources>
   <Applications>
-    <Application Id="Solis" Executable="solis.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="mWT" Executable="mwt.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="{TITLE}" Description="A customizable taskbar for Windows 11" BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
       </uap:VisualElements>
       <Extensions>
         <!-- Kapalı gelir; karşılama ekranındaki seçimle açılır. -->
-        <desktop:Extension Category="windows.startupTask" Executable="solis.exe" EntryPoint="Windows.FullTrustApplication">
-          <desktop:StartupTask TaskId="SolisStartup" Enabled="false" DisplayName="Solis" />
+        <desktop:Extension Category="windows.startupTask" Executable="mwt.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="mWTStartup" Enabled="false" DisplayName="mWT" />
         </desktop:Extension>
       </Extensions>
     </Application>

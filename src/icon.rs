@@ -623,7 +623,7 @@ mod tests {
         let (send, receive) = std::sync::mpsc::channel();
         crate::catalog::icons(names, move |_, pixels| send.send(pixels).unwrap());
         let bytes: Vec<u8> = receive.iter().flatten().flat_map(|p| p.as_slice().iter().flat_map(|p| [p.r, p.g, p.b, p.a]).collect::<Vec<u8>>()).collect();
-        std::fs::write(std::env::var("SOLIS_OUT").unwrap(), bytes).unwrap();
+        std::fs::write(std::env::var("MWT_OUT").unwrap(), bytes).unwrap();
     }
 
     #[test]

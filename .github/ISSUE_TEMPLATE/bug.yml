@@ -11,13 +11,13 @@ body:
   - type: input
     id: version
     attributes:
-      label: Solis and Windows version / Solis ve Windows sürümü
-      placeholder: Solis 1.1.0, Windows 11 25H2
+      label: mWT and Windows version / mWT ve Windows sürümü
+      placeholder: mWT 1.1.0, Windows 11 25H2
     validations:
       required: true
   - type: textarea
     id: log
     attributes:
       label: Log / Günlük
-      description: The last lines of %USERPROFILE%\.solis\solis.log. Remove anything personal first. / Son satırlar; kişisel olanları önce sil.
+      description: The last lines of %USERPROFILE%\.mwt\mwt.log. Remove anything personal first. / Son satırlar; kişisel olanları önce sil.
       render: text
